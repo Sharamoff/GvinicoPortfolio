@@ -10,6 +10,7 @@ BODY {
 
 HTML {
 	height: 100%;
+	--heading-pixel: 1px;
 }
 
 * {
@@ -17,11 +18,18 @@ HTML {
 }
 
 .container {
-	overflow: hidden;
+	// Anchor navigation must not scroll the animated gallery sideways.
+	overflow: clip;
 }
 
 .content {
 	position: relative;
+	--heading-center: 50%;
+
+	// Snap the background and canvas to the same physical pixel.
+	@supports (width: round(nearest, 50%, 1px)) {
+		--heading-center: round(nearest, 50%, var(--heading-pixel));
+	}
 }
 
 
@@ -67,25 +75,40 @@ a {
 }
 
 .hdr-animation {
-	width: 100%;
-	max-width: 766px;
+	--heading-width: min(100%, 766px);
+	width: var(--heading-width);
 	height: auto;
 	margin: 0 auto;
 	aspect-ratio: 766 / 250;
 
+	@supports (width: round(nearest, 50%, 1px)) {
+		width: round(down, var(--heading-width), var(--heading-step, 2px));
+		position: relative;
+		left: calc(var(--heading-center) - 50%);
+		// Preserve half-CSS-pixel origins when WebKit composites a Retina canvas.
+		transform: translateZ(0);
+	}
 	@include tablet-screen {
-		width: 50%;
-		max-width: 383px;
+		--heading-width: min(50%, 383px);
 	}
 
 	@media (width <= $size-sm), (height <= $size-sm) {
-		width: min(100%, 306.4px);
+		--heading-width: min(100%, 306.4px);
 		height: auto;
 	}
 
 }
 
 
+
+.gvpage__content h2, .content-gvsharamoff h2 {
+	margin: 0;
+	font: 50px/1 $font-family-big;
+
+	@media (width <= $size-md), (height <= $size-sm) {
+		font-size: 42px;
+	}
+}
 
 .taskdesc {
 	padding: 10px 20%;
@@ -123,7 +146,6 @@ a {
 	p {
 		margin: 0.5rem auto;
 		line-height: 1.4;
-		font-weight: 500;
 		text-wrap: pretty;
 
 		@media (width <= $size-sm), (height <= $size-sm) {
@@ -198,26 +220,31 @@ a {
 	touch-action: none;
 }
 
-@mixin desktop-scene {
-	@media (min-width: 577px) and (min-height: 577px) and (hover: hover) and (pointer: fine) {
+@mixin wide-scene {
+	@media (width > $size-sm) and (height > $size-sm) {
 		@content;
 	}
 }
 
 // Allocate space for the heading and copy before sizing the artwork.
-@include desktop-scene {
+@include wide-scene {
 	.content-gvillustration, .content-gvmap {
 		grid-template-rows: auto minmax(0, 1fr);
 	}
 
-	.content-gvillustration, .content-gvmap, .content-gvschemes, .content-gvsocialmedia {
+	.content-gvlogo, .content-gvillustration, .content-gvmap, .content-gvschemes, .content-gvsocialmedia {
 		height: 100svh;
 
-		.hdr-animation { max-width: min(766px, 62svh); }
+		@media (hover: hover) and (pointer: fine) {
+			.hdr-animation { --heading-width: min(100%, 766px, 62svh); }
+		}
 		.taskdesc, .gvschemes__c .taskdesc {
 			padding: 10px clamp(16px, 5vw, 130px);
 			@media (max-width: 992px), (max-height: 700px) {
-				padding: 8px 3vw;
+				padding: 10px 3vw;
+				@include tablet-screen {
+					@media (width <= $size-md) { padding-top: 20px; }
+				}
 				font-size: 16px;
 				p { line-height: 1.25; }
 			}

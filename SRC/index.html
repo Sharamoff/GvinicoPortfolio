@@ -5,8 +5,7 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<meta name="description" content="Ihar Sharamau personal website. Design Engineer: Web design. UI design. Web development.">
-	<meta name="keywords" content="Gvinico, Ihar Sharamau, design engineer, design, web design, ui design, ui/ux, web developer, animation, Figma, Photoshop, Illustrator, After Effects, Blender, HTML5, CSS3, SASS/SCSS, JS, Shopify, Bootstrap, Tailwind CSS, Grid&Flex Layout, RWD, Gulp, GitHub">
+	<meta name="description" content="How Ihar Sharamau designed a Georgian wine marketplace for international distributors, from the wine catalogue and volume pricing to an interactive regional map.">
 
 	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -14,7 +13,7 @@
 	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="site.webmanifest">
 
-	<title>Gvinico Project Portfolio Page</title>
+	<title>Gvinico | B2B marketplace design by Ihar Sharamau</title>
 
 	<link href="css/main.css" rel="stylesheet">
 
@@ -22,14 +21,32 @@
 
 <body>
 
-
-
-
 <main class="container" id="gvmain">
+	<section class="content" id="gvintro" aria-labelledby="case-title">
+		<div class="content-gvintro">
+			<div class="hdr-content">
+				<canvas class="hdr-animation" id="hdr-intro-lottie" role="img" aria-label="Case study"></canvas>
+			</div>
+			<h1 class="gvintro__title" id="case-title">
+				<span>Gvinico</span>
+				<span>A B2B marketplace for Georgian wine</span>
+			</h1>
+			<div class="gvintro__summary">
+				<div>
+					<p>Gvinico connected Georgian wineries with international distributors through a wholesale catalogue, winery profiles and wine guides.</p>
+					<p>As <strong>lead designer and front-end developer</strong>, I led UX/UI design, information architecture and visual identity. I customised the Shopify theme with Liquid, created the illustrations and built an interactive SVG map of Georgia’s wine regions.</p>
+				</div>
+				<nav aria-label="Case study links">
+					<a class="gvmap__link" href="#volume-pricing">Explore the buying experience</a>
+					<a class="gvmap__link" href="Gvinico Website Screenshots.pdf" target="_blank" rel="noopener noreferrer">View website screenshots (PDF)</a>
+					<a class="gvmap__link" href="https://www.figma.com/design/XQ9N8VkLKO1ZVDF0J6sF1m/1.-Project-GVINICO?node-id=0-1&t=aeEptcaf7zPPg6rV-1" target="_blank" rel="noopener noreferrer">Explore the Figma file</a>
+				</nav>
+			</div>
+		</div>
+		<div class="i-scroll"></div>
+	</section>
 
-
-
-	<section class="content" id="gvlogo">
+	<section class="content" id="gvlogo" aria-labelledby="hdr-logo-lottie">
 
 		<div class="content-gvlogo">
 
@@ -39,16 +56,16 @@
 
 			<div class="gvlogo__tl">
 				<div class="taskdesc td--problem" data-reveal="left">
-					<h2 class="h2--red">Problem:</h2>
-					<p>The old company logo is visually and functionally outdated. Its elements did not correspond to modern design trends, and the fonts looked outdated.</p>
+					<h2 class="h2--red">The brief</h2>
+					<p>The original logo needed a clearer visual identity that would work consistently across digital interfaces, packaging and small printed materials.</p>
 					<img class="gvlogo-oldlogo" src="img/oldlogo.svg" alt="Gvinico old logo">
 				</div>
 			</div>
 
 			<div class="gvlogo__tr">
 				<div class="taskdesc td--solution" data-reveal="right">
-					<h2 class="h2--red">Solution:</h2>
-					<p>I redesigned the logo, and now it reflects the company's modern values and style. Updated fonts and a minimalistic sign make it current and easily recognizable. The new design is universal: the logo looks great digitally, on packaging, and as a stand-alone sticker.</p>
+					<h2 class="h2--red">My approach</h2>
+					<p>I simplified the grape symbol and redesigned the wordmark to improve legibility at different sizes. The symbol could also stand on its own on labels, stickers and digital platforms.</p>
 				</div>
 			</div>
 
@@ -70,9 +87,7 @@
 
 	</section>
 
-
-
-	<section class="content" id="gvillustration">
+	<section class="content" id="gvillustration" aria-labelledby="hdr-illustration-lottie">
 
 		<div class="content-gvillustration">
 
@@ -82,8 +97,8 @@
 
 			<div class="gvillustration__l">
 				<div class="taskdesc td--problem" data-reveal="left">
-					<h2 class="h2--red">Problem:</h2>
-					<p>The main page of the site needs to show the full variety of Georgian wines.</p>
+					<h2 class="h2--red">The brief</h2>
+					<p>How could the homepage convey the range of Georgian wines in a single image?</p>
 				</div>
 				<div class="blockill-l">
 					<div class="ill-l">
@@ -97,8 +112,8 @@
 
 			<div class="gvillustration__r">
 				<div class="taskdesc td--solution" data-reveal="right">
-					<h2 class="h2--red">Solution:</h2>
-					<p>I created an illustration depicting the composition of glasses with specific brands of Georgian wine, which reflects the whole variety of shades&nbsp;&mdash;&nbsp;from white to red, with an emphasis on the characteristic amber tones of orange qvevri wines.</p>
+					<h2 class="h2--red">My approach</h2>
+					<p>I arranged the glasses to create a spectrum from pale whites to deep reds. At the centre of the composition are amber wines made in qvevri, traditional Georgian clay vessels.</p>
 				</div>
 				<div class="blockill-stains">
 					<img src="img/g-stains.webp" alt="">
@@ -119,9 +134,7 @@
 
 	</section>
 
-
-
-	<section class="content" id="gvmap">
+	<section class="content" id="gvmap" aria-labelledby="hdr-map-lottie">
 
 		<div class="content-gvmap">
 
@@ -132,13 +145,13 @@
 			<div class="gvmap__c">
 
 				<div class="taskdesc td--problem" data-reveal="left">
-					<h2 class="h2--red">Problem:</h2>
-					<p>It is necessary to create a bright visual navigation through the&nbsp;wine regions.</p>
+					<h2 class="h2--red">The brief</h2>
+					<p>How could buyers explore Georgian wine regions without knowing the local geography or place names?</p>
 				</div>
 				<div class="taskdesc td--solution" data-reveal="right">
-					<h2 class="h2--red">Solution:</h2>
-					<p>I decided to present navigation through Georgia's wine regions as an interactive map, from the country's scale to the terroir. The map is drawn and programmed as SVG slides and linked to information from the site's database.<br>
-						<a href="../_gvinico-winemap/index.html" class="gvmap__link" target="_blank" rel="noopener noreferrer">Georgian Wine&nbsp;Regions Interactive&nbsp;Map</a>
+					<h2 class="h2--red">My approach</h2>
+					<p>I designed and developed an interactive SVG map. Buyers could explore Georgia, select a region and see its wine-growing areas. I linked each view to the site’s database so buyers could learn where the wines came from.<br>
+						<a href="https://www.sharamoff.com/_gvinico-winemap/index.html" class="gvmap__link" target="_blank" rel="noopener noreferrer">Explore the interactive map</a>
 					</p>
 				</div>
 
@@ -151,9 +164,7 @@
 
 	</section>
 
-
-
-	<section class="content" id="gvschemes">
+	<section class="content" id="gvschemes" aria-labelledby="hdr-schemes-lottie">
 
 		<div class="content-gvschemes">
 
@@ -163,12 +174,12 @@
 
 			<div class="gvschemes__c">
 				<div class="taskdesc td--problem" data-reveal="left">
-					<h2 class="h2--red">Problem:</h2>
-					<p>It is necessary to create illustrations for schemes that show the process of making and ripening various wines.</p>
+					<h2 class="h2--red">The brief</h2>
+					<p>How could buyers understand the winemaking process without reading a lengthy technical description?</p>
 				</div>
 				<div class="taskdesc td--solution" data-reveal="right">
-					<h2 class="h2--red">Solution:</h2>
-					<p>I created over 100 vector illustrations, combined into schemes to showcase winemaking processes effectively.</p>
+					<h2 class="h2--red">My approach</h2>
+					<p>I created <strong>more than 100 vector illustrations</strong> and combined them into sequences showing each stage of production, from grape selection to fermentation and ageing. Buyers could follow the process directly on the product page.</p>
 				</div>
 			</div>
 
@@ -213,9 +224,7 @@
 
 	</section>
 
-
-
-	<section class="content" id="gvsocialmedia">
+	<section class="content" id="gvsocialmedia" aria-labelledby="hdr-socialmedia-lottie">
 
 		<div class="content-gvsocialmedia">
 
@@ -225,14 +234,14 @@
 
 			<div class="gvsocialmedia__tl">
 				<div class="taskdesc td--problem" data-reveal="left">
-					<h2 class="h2--red">Problem:</h2>
-					<p>Key website content must be effectively shared via social media to reach a wider audience.</p>
+					<h2 class="h2--red">The brief</h2>
+					<p>Gvinico needed a consistent visual language for social media, from producer stories to commercial offers.</p>
 				</div>
 			</div>
 			<div class="gvsocialmedia__tr">
 				<div class="taskdesc td--solution" data-reveal="right">
-					<h2 class="h2--red">Solution:</h2>
-					<p>Created 100+ designs for Instagram, Facebook, and X to promote news, articles, interviews, product advertisements, and special offers.</p>
+					<h2 class="h2--red">My approach</h2>
+					<p>I developed reusable templates and created <strong>more than 100 social media assets</strong> for Instagram, Facebook and X. The templates kept the brand recognisable across interviews, product launches, editorial features and promotions.</p>
 				</div>
 			</div>
 
@@ -273,27 +282,23 @@
 
 	</section>
 
-
-
-	<section class="content" id="gvcomingsoon">
+	<section class="content" id="gvcomingsoon" aria-labelledby="archive-title">
 
 		<div class="commingsoon">
-			<a class="commingsoon__gvlink" data-reveal="left" href="https://www.sharamoff.com/" target="_blank" title="Go to My Pоrtfolio">
+			<a class="commingsoon__gvlink" data-reveal="left" href="https://www.sharamoff.com/" target="_blank" rel="noopener noreferrer" aria-label="Ihar Sharamau’s portfolio">
 				<img class="commingsoon__img"  src="img/biglogo--gray.svg" alt="">
 			</a>
-			<p class="commingsoon__cs" data-reveal="right">Sorry, the project is closed.</p>
+			<p class="commingsoon__cs" id="archive-title" data-reveal="right">The original website is no longer online</p>
 		</div>
 
-		<div class="darr-scroll--first">
-			<span>But...</span>
+		<a class="darr-scroll--first" href="#gvcom">
+			<span>Explore the project archive</span>
 			<img src="img/i-darr--red.svg" alt="" aria-hidden="true">
-		</div>
+		</a>
 
 	</section>
 
-
-
-	<section class="content" id="gvcom">
+	<section class="content" id="gvcom" aria-labelledby="ordering-title">
 
 		<div class="content-gvcom">
 
@@ -302,13 +307,15 @@
 			</div>
 
 			<div class="gvcom__content">
-				<h2 data-reveal="down">Gvinico.com</h2>
+				<h2 id="ordering-title" data-reveal="down">From a grape variety to a wholesale order</h2>
 				<div data-reveal="right">
-					<p><strong>Gvinico.com</strong> was a Georgian wine B2B marketplace connecting local wineries with international distributors. The platform brought together a wine catalog, producer profiles, educational content, and direct purchasing tools within a single digital ecosystem.</p>
-					<p>I was responsible for the UX/UI design of the platform, including user flows, information architecture, visual design, and responsive layouts across catalog, product, and content pages.</p>
-					<p>The project design materials are available in&nbsp;<a class="gvcom__link" href="https://www.figma.com/design/XQ9N8VkLKO1ZVDF0J6sF1m/1.-Project-GVINICO?node-id=0-1&t=PTrL2COmmi2kTf6m-1" target="_blank" rel="noopener noreferrer">Figma</a></p>
-					<p>Although the owner later discontinued the project, the website was fully developed as a production platform. The screenshots below provide a brief visual overview of its key sections, features, and user experiences.</p>
-					<p>The original website can also be viewed in&nbsp;<a class="gvcom__link" href="https://web.archive.org/web/20260103085007/https://gvinico.com/" target="_blank" rel="noopener noreferrer">Web Archive</a></p>
+					<p>Buyers approached the catalogue in different ways. Some knew the winery they wanted to work with, while others started with a grape variety or a wine region.</p>
+					<p>I linked winery profiles, grape variety guides and regional information to the catalogue, giving buyers several ways to find the same wine.</p>
+					<p>On the product page, I brought together vintage selection, availability, volume pricing and winemaking details. Distributors could evaluate a wine and check the terms of a wholesale order without switching pages.</p>
+					<div class="gvcom__links">
+						<a href="https://www.figma.com/design/XQ9N8VkLKO1ZVDF0J6sF1m/1.-Project-GVINICO?node-id=0-1&t=aeEptcaf7zPPg6rV-1" target="_blank" rel="noopener noreferrer">Explore the Figma file</a>
+						<a href="https://web.archive.org/web/20260103085007/https://gvinico.com/" target="_blank" rel="noopener noreferrer">Visit the archived website</a>
+					</div>
 				</div>
 			</div>
 
@@ -320,20 +327,19 @@
 
 	</section>
 
-
-
-	<section class="content" id="gvpages">
+	<section class="content" id="gvpages" aria-labelledby="gallery-title">
+		<span id="gallery-title" hidden>Gvinico website gallery</span>
 
 		<div class="block-gvpage" data-reveal="left">
 			<div class="gvpage__numb">01</div>
 			<div class="gvpage__content">
-				<h2>Homepage & Content&nbsp;Discovery</h2>
-				<p>The production homepage combined product discovery, Georgian wine culture, winery stories, and editorial content within a flexible content-driven layout.</p>
+				<h2>Homepage</h2>
+				<p>I designed the homepage around three starting points — exploring wines, discovering wineries and learning about Georgian winemaking.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-01" data-caption="Homepage #1" href="img/01-1-Main-page.webp"><img src="img/01-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage #1"></a>
-					<a data-fancybox="screenshots-01" data-caption="Homepage #2" href="img/01-2-Main-page.webp"><img src="img/01-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage #2"></a>
-					<a data-fancybox="screenshots-01" data-caption="Homepage #3" href="img/01-3-Main-page.webp"><img src="img/01-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage #3"></a>
-					<a data-fancybox="screenshots-01" data-caption="Homepage #4" href="img/01-4-Main-page.webp"><img src="img/01-4.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage #4"></a>
+					<a data-fancybox="screenshots-01" data-caption="Homepage 01" href="img/01-1-Main-page.webp"><img src="img/01-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage 01"></a>
+					<a data-fancybox="screenshots-01" data-caption="Homepage 02" href="img/01-2-Main-page.webp"><img src="img/01-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage 02"></a>
+					<a data-fancybox="screenshots-01" data-caption="Homepage 03" href="img/01-3-Main-page.webp"><img src="img/01-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage 03"></a>
+					<a data-fancybox="screenshots-01" data-caption="Homepage 04" href="img/01-4-Main-page.webp"><img src="img/01-4.png" loading="lazy" decoding="async" width="250" height="300" alt="Homepage 04"></a>
 				</div>
 			</div>
 		</div>
@@ -341,10 +347,10 @@
 		<div class="block-gvpage" data-reveal="right">
 			<div class="gvpage__numb">02</div>
 			<div class="gvpage__content">
-				<h2>Wineries Directory</h2>
-				<p>A structured directory for discovering Georgian wineries, combining producer identities, winery information, and direct access to their wine portfolios.</p>
+				<h2>Winery directory</h2>
+				<p>The directory gave buyers an overview of Georgian producers and a direct route to their individual wine collections.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-02" data-caption="Wineries Directory page" href="img/02-1-List-of-Wineries-page-(with-logotypes).webp"><img src="img/02-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Wineries Directory page"></a>
+					<a data-fancybox="screenshots-02" data-caption="Winery directory" href="img/02-1-List-of-Wineries-page-(with-logotypes).webp"><img src="img/02-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery directory"></a>
 				</div>
 			</div>
 		</div>
@@ -352,12 +358,12 @@
 		<div class="block-gvpage" data-reveal="left">
 			<div class="gvpage__numb">03</div>
 			<div class="gvpage__content">
-				<h2>Winery&nbsp;Profiles & Wine&nbsp;Collections</h2>
-				<p>Detailed winery pages combining brand stories, producer information, photography, and curated collections of wines available from each winery.</p>
+				<h2>Winery profiles</h2>
+				<p>I paired each winery’s story and photography with its collection, so buyers could explore the producer and its wines together.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-03" data-caption="Winery Profiles page #1" href="img/03-1-Winery-page-(featuring-their-wines).webp"><img src="img/03-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Profiles page #1"></a>
-					<a data-fancybox="screenshots-03" data-caption="Winery Profiles page #2" href="img/03-2-Winery-page-(featuring-their-wines).webp"><img src="img/03-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Profiles page #2"></a>
-					<a data-fancybox="screenshots-03" data-caption="Winery Profiles page #3" href="img/03-3-Winery-page-(featuring-their-wines).webp"><img src="img/03-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Profiles page #3"></a>
+					<a data-fancybox="screenshots-03" data-caption="Winery profile 01" href="img/03-1-Winery-page-(featuring-their-wines).webp"><img src="img/03-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery profile 01"></a>
+					<a data-fancybox="screenshots-03" data-caption="Winery profile 02" href="img/03-2-Winery-page-(featuring-their-wines).webp"><img src="img/03-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery profile 02"></a>
+					<a data-fancybox="screenshots-03" data-caption="Winery profile 03" href="img/03-3-Winery-page-(featuring-their-wines).webp"><img src="img/03-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery profile 03"></a>
 				</div>
 			</div>
 		</div>
@@ -365,14 +371,14 @@
 		<div class="block-gvpage" data-reveal="right">
 			<div class="gvpage__numb">04</div>
 			<div class="gvpage__content">
-				<h2>Winery&nbsp;Interviews & Editorial&nbsp;Stories</h2>
-				<p>Exclusive long-form editorial pages featuring interviews with Georgian winemakers, combining structured storytelling, photography, Q&A content, and dedicated image galleries.</p>
+				<h2>Winemaker interviews</h2>
+				<p>I designed a reusable editorial template combining interviews, photography and image galleries to make long-form stories easier to navigate.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-04" data-caption="Winery Interview page #1" href="img/04-1-Winery-interview-page.webp"><img src="img/04-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Interview page #1"></a>
-					<a data-fancybox="screenshots-04" data-caption="Winery Interview page #2" href="img/04-2-Winery-interview-page.webp"><img src="img/04-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Interview page #2"></a>
-					<a data-fancybox="screenshots-04" data-caption="Winery Interview page #3" href="img/04-3-Winery-interview-page.webp"><img src="img/04-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Interview page #3"></a>
-					<a data-fancybox="screenshots-04" data-caption="Winery Interview page #4" href="img/04-4-Winery-interview-page.webp"><img src="img/04-4.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Interview page #4"></a>
-					<a data-fancybox="screenshots-04" data-caption="Winery Interview page #5" href="img/04-5-Winery-interview-page.webp"><img src="img/04-5.png" loading="lazy" decoding="async" width="250" height="300" alt="Winery Interview page #5"></a>
+					<a data-fancybox="screenshots-04" data-caption="Winemaker interview 01" href="img/04-1-Winery-interview-page.webp"><img src="img/04-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Winemaker interview 01"></a>
+					<a data-fancybox="screenshots-04" data-caption="Winemaker interview 02" href="img/04-2-Winery-interview-page.webp"><img src="img/04-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Winemaker interview 02"></a>
+					<a data-fancybox="screenshots-04" data-caption="Winemaker interview 03" href="img/04-3-Winery-interview-page.webp"><img src="img/04-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Winemaker interview 03"></a>
+					<a data-fancybox="screenshots-04" data-caption="Winemaker interview 04" href="img/04-4-Winery-interview-page.webp"><img src="img/04-4.png" loading="lazy" decoding="async" width="250" height="300" alt="Winemaker interview 04"></a>
+					<a data-fancybox="screenshots-04" data-caption="Winemaker interview 05" href="img/04-5-Winery-interview-page.webp"><img src="img/04-5.png" loading="lazy" decoding="async" width="250" height="300" alt="Winemaker interview 05"></a>
 				</div>
 			</div>
 		</div>
@@ -380,22 +386,22 @@
 		<div class="block-gvpage" data-reveal="left">
 			<div class="gvpage__numb">05</div>
 			<div class="gvpage__content">
-				<h2>Wine&nbsp;Catalog & Product&nbsp;Discovery</h2>
-				<p>A comprehensive wine catalog designed for efficient product discovery, with filtering and structured information covering wine type, vintage, terroir, grape varieties, availability, and pricing.</p>
+				<h2>Wine catalogue</h2>
+				<p>I aligned product details in rows so buyers could compare wines, vintages and prices before opening a product page.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-05" data-caption="Wine Catalog page" href="img/05-Wine-Catalog-page.webp"><img src="img/05-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Wine Catalog page"></a>
+					<a data-fancybox="screenshots-05" data-caption="Wine catalogue" href="img/05-Wine-Catalog-page.webp"><img src="img/05-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Wine catalogue"></a>
 				</div>
 			</div>
 		</div>
 
-		<div class="block-gvpage" data-reveal="right">
+		<div class="block-gvpage" id="volume-pricing" data-reveal="right">
 			<div class="gvpage__numb">06</div>
 			<div class="gvpage__content">
-				<h2>Wine Product&nbsp;Pages & B2B&nbsp;Purchasing</h2>
-				<p>Detailed product pages presenting wine characteristics, vintages, winemaking processes, stock availability, related products, and B2B quantity-based pricing.</p>
+				<h2>Product pages and volume pricing</h2>
+				<p>How much would a larger order cost? I placed the price tiers above the quantity selector so buyers could see when the unit price changed.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-06" data-caption="Wine Product page #1" href="img/06-1-Wine-page.webp"><img src="img/06-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Wine Product page #1"></a>
-					<a data-fancybox="screenshots-06" data-caption="Wine Product page #2" href="img/06-2-Wine-page.webp"><img src="img/06-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Wine Product page #2"></a>
+					<a data-fancybox="screenshots-06" data-caption="Product page 01" href="img/06-1-Wine-page.webp"><img src="img/06-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Product page 01"></a>
+					<a data-fancybox="screenshots-06" data-caption="Product page 02" href="img/06-2-Wine-page.webp"><img src="img/06-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Product page 02"></a>
 				</div>
 			</div>
 		</div>
@@ -403,10 +409,10 @@
 		<div class="block-gvpage" data-reveal="left">
 			<div class="gvpage__numb">07</div>
 			<div class="gvpage__content">
-				<h2>Georgian Grape&nbsp;Varieties</h2>
-				<p>An educational and product-discovery section that presents Georgian grape varieties and connects each variety to the wines available in the catalog.</p>
+				<h2>Georgian grape varieties</h2>
+				<p>Each variety showed how many wines were available and linked directly to the corresponding catalogue entries.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-07" data-caption="Georgian Grape page" href="img/07-Grape-Varieties-page.webp"><img src="img/07-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Georgian Grape page"></a>
+					<a data-fancybox="screenshots-07" data-caption="Georgian grape varieties" href="img/07-Grape-Varieties-page.webp"><img src="img/07-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Georgian grape varieties"></a>
 				</div>
 			</div>
 		</div>
@@ -414,10 +420,10 @@
 		<div class="block-gvpage" data-reveal="right">
 			<div class="gvpage__numb">08</div>
 			<div class="gvpage__content">
-				<h2>Why&nbsp;Georgia? — Wine&nbsp;Heritage & Regions</h2>
-				<p>An editorial section introducing Georgia’s winemaking heritage, qvevri tradition and major wine-producing regions through educational content and visual storytelling.</p>
+				<h2>Why Georgia?</h2>
+				<p>The guide introduced Georgia’s wine regions and traditional winemaking techniques, including the use of qvevri.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-08" data-caption="Why Georgia page" href="img/08-Georgia-Regions-page.webp"><img src="img/08-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Why Georgia page"></a>
+					<a data-fancybox="screenshots-08" data-caption="Why Georgia?" href="img/08-Georgia-Regions-page.webp"><img src="img/08-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Why Georgia?"></a>
 				</div>
 			</div>
 		</div>
@@ -425,15 +431,15 @@
 		<div class="block-gvpage" data-reveal="left">
 			<div class="gvpage__numb">09</div>
 			<div class="gvpage__content">
-				<h2>News,&nbsp;Articles & Wine&nbsp;Education</h2>
-				<p>A content hub for winery interviews, wine stories, regional guides and educational articles, combining editorial layouts with maps, infographics and product-focused content.</p>
+				<h2>News and guides</h2>
+				<p>I combined maps, diagrams and product references with editorial text to connect wine education with the catalogue.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-09" data-caption="News (Articles) page" href="img/09-1-News-(Articles)-page.webp"><img src="img/09-1.png" loading="lazy" decoding="async" width="250" height="300" alt="News (Articles) page"></a>
-					<a data-fancybox="screenshots-09" data-caption="Article page #1" href="img/09-2-Article-page.webp"><img src="img/09-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Article page #1"></a>
-					<a data-fancybox="screenshots-09" data-caption="Article page #2" href="img/09-3-Article-page.webp"><img src="img/09-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Article page #2"></a>
-					<a data-fancybox="screenshots-09" data-caption="Article page #3" href="img/09-4-Article-page.webp"><img src="img/09-4.png" loading="lazy" decoding="async" width="250" height="300" alt="Article page #3"></a>
-					<a data-fancybox="screenshots-09" data-caption="Article page #4" href="img/09-5-Article-page.webp"><img src="img/09-5.png" loading="lazy" decoding="async" width="250" height="300" alt="Article page #4"></a>
-					<a data-fancybox="screenshots-09" data-caption="Article page #5" href="img/09-6-Article-page.webp"><img src="img/09-6.png" loading="lazy" decoding="async" width="250" height="300" alt="Article page #5"></a>
+					<a data-fancybox="screenshots-09" data-caption="News and guides" href="img/09-1-News-(Articles)-page.webp"><img src="img/09-1.png" loading="lazy" decoding="async" width="250" height="300" alt="News and guides"></a>
+					<a data-fancybox="screenshots-09" data-caption="Article 01" href="img/09-2-Article-page.webp"><img src="img/09-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Article 01"></a>
+					<a data-fancybox="screenshots-09" data-caption="Article 02" href="img/09-3-Article-page.webp"><img src="img/09-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Article 02"></a>
+					<a data-fancybox="screenshots-09" data-caption="Article 03" href="img/09-4-Article-page.webp"><img src="img/09-4.png" loading="lazy" decoding="async" width="250" height="300" alt="Article 03"></a>
+					<a data-fancybox="screenshots-09" data-caption="Article 04" href="img/09-5-Article-page.webp"><img src="img/09-5.png" loading="lazy" decoding="async" width="250" height="300" alt="Article 04"></a>
+					<a data-fancybox="screenshots-09" data-caption="Article 05" href="img/09-6-Article-page.webp"><img src="img/09-6.png" loading="lazy" decoding="async" width="250" height="300" alt="Article 05"></a>
 				</div>
 			</div>
 		</div>
@@ -441,60 +447,66 @@
 		<div class="block-gvpage" data-reveal="right">
 			<div class="gvpage__numb">10</div>
 			<div class="gvpage__content">
-				<h2>Georgian Wine&nbsp;Regions Interactive&nbsp;Map</h2>
-				<p>Interactive regional maps designed to explore Georgia’s wine geography, viticultural districts, wine zones and protected designations, from country-level to regional detail.</p>
+				<h2>Wine regions</h2>
+				<p>The interactive map connected the national overview with detailed views of Kakheti and Kartli, showing wine-growing districts and protected designations.</p>
 				<div class="gvpage__screenshots">
-					<a data-fancybox="screenshots-10" data-caption="Georgian Wine Regions page" href="img/10-1-Georgian-Wine-Regions-page.webp"><img src="img/10-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Georgian Wine Regions page"></a>
-					<a data-fancybox="screenshots-10" data-caption="Kakheti Region page" href="img/10-2-Kakheti-Region-page.webp"><img src="img/10-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Kakheti Region page"></a>
-					<a data-fancybox="screenshots-10" data-caption="Kartli Region page" href="img/10-3-Kartli-Region-page.webp"><img src="img/10-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Kartli Region page"></a>
+					<a data-fancybox="screenshots-10" data-caption="Georgian wine regions" href="img/10-1-Georgian-Wine-Regions-page.webp"><img src="img/10-1.png" loading="lazy" decoding="async" width="250" height="300" alt="Georgian wine regions"></a>
+					<a data-fancybox="screenshots-10" data-caption="Kakheti region" href="img/10-2-Kakheti-Region-page.webp"><img src="img/10-2.png" loading="lazy" decoding="async" width="250" height="300" alt="Kakheti region"></a>
+					<a data-fancybox="screenshots-10" data-caption="Kartli region" href="img/10-3-Kartli-Region-page.webp"><img src="img/10-3.png" loading="lazy" decoding="async" width="250" height="300" alt="Kartli region"></a>
 				</div>
 			</div>
 		</div>
 
 		<div class="gvpage__links">
-			<a data-fancybox="screenshots-00" data-caption="Homepage #1" data-thumb="img/01-1.png" loading="lazy" decoding="async" width="250" height="300" href="img/01-1-Main-page.webp" class="js-gvpage-all" title="View all scenes in Images">
-				<img src="img/i-imgs.svg" alt="">View all in Images
+			<a data-fancybox="screenshots-00" data-caption="Homepage 01" data-thumb="img/01-1.png" loading="lazy" decoding="async" width="250" height="300" href="img/01-1-Main-page.webp" class="js-gvpage-all" title="View all 27 screenshots">
+				<img src="img/i-imgs.svg" alt="">View all 27 screenshots
 			</a>
 			<div style="display: none">
-				<a data-fancybox="screenshots-00" data-caption="Homepage #2" href="img/01-2-Main-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Homepage #3" href="img/01-3-Main-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Homepage #4" href="img/01-4-Main-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Wineries Directory page" href="img/02-1-List-of-Wineries-page-(with-logotypes).webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Profiles page #1" href="img/03-1-Winery-page-(featuring-their-wines).webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Profiles page #2" href="img/03-2-Winery-page-(featuring-their-wines).webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Profiles page #3" href="img/03-3-Winery-page-(featuring-their-wines).webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Interview page #1" href="img/04-1-Winery-interview-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Interview page #2" href="img/04-2-Winery-interview-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Interview page #3" href="img/04-3-Winery-interview-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Interview page #4" href="img/04-4-Winery-interview-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Winery Interview page #5" href="img/04-5-Winery-interview-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Wine Catalog page" href="img/05-Wine-Catalog-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Wine Product page #1" href="img/06-1-Wine-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Wine Product page #2" href="img/06-2-Wine-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Georgian Grape page" href="img/07-Grape-Varieties-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Why Georgia page" href="img/08-Georgia-Regions-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="News (Articles) page" href="img/09-1-News-(Articles)-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Article page #1" href="img/09-2-Article-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Article page #2" href="img/09-3-Article-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Article page #3" href="img/09-4-Article-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Article page #4" href="img/09-5-Article-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Article page #5" href="img/09-6-Article-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Georgian Wine Regions page" href="img/10-1-Georgian-Wine-Regions-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Kakheti Region page" href="img/10-2-Kakheti-Region-page.webp"></a>
-				<a data-fancybox="screenshots-00" data-caption="Kartli Region page" href="img/10-3-Kartli-Region-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Homepage 02" href="img/01-2-Main-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Homepage 03" href="img/01-3-Main-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Homepage 04" href="img/01-4-Main-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winery directory" href="img/02-1-List-of-Wineries-page-(with-logotypes).webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winery profile 01" href="img/03-1-Winery-page-(featuring-their-wines).webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winery profile 02" href="img/03-2-Winery-page-(featuring-their-wines).webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winery profile 03" href="img/03-3-Winery-page-(featuring-their-wines).webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winemaker interview 01" href="img/04-1-Winery-interview-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winemaker interview 02" href="img/04-2-Winery-interview-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winemaker interview 03" href="img/04-3-Winery-interview-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winemaker interview 04" href="img/04-4-Winery-interview-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Winemaker interview 05" href="img/04-5-Winery-interview-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Wine catalogue" href="img/05-Wine-Catalog-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Product page 01" href="img/06-1-Wine-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Product page 02" href="img/06-2-Wine-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Georgian grape varieties" href="img/07-Grape-Varieties-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Why Georgia?" href="img/08-Georgia-Regions-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="News and guides" href="img/09-1-News-(Articles)-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Article 01" href="img/09-2-Article-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Article 02" href="img/09-3-Article-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Article 03" href="img/09-4-Article-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Article 04" href="img/09-5-Article-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Article 05" href="img/09-6-Article-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Georgian wine regions" href="img/10-1-Georgian-Wine-Regions-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Kakheti region" href="img/10-2-Kakheti-Region-page.webp"></a>
+				<a data-fancybox="screenshots-00" data-caption="Kartli region" href="img/10-3-Kartli-Region-page.webp"></a>
 			</div>
-			<a href="Gvinico Website Screenshots.pdf" target="_blank" title="View and download all scenes in PDF"><img src="img/i-acrobat.svg" alt="">View all in PDF</a>
+			<a href="Gvinico Website Screenshots.pdf" target="_blank" rel="noopener noreferrer"><img src="img/i-acrobat.svg" alt="">View website screenshots (PDF)</a>
 		</div>
 
 	</section>
 
-
-
+	<section class="content" id="gvsharamoff" aria-labelledby="sharamoff-title">
+		<div class="content-gvsharamoff">
+			<img class="gvsharamoff__logo" data-reveal="left" src="img/iharsharamau.svg" width="328" height="120" alt="Ihar Sharamau">
+			<h2 id="sharamoff-title" data-reveal="right">Design, development and impact</h2>
+			<div class="gvsharamoff__copy" data-reveal="up">
+				<p>My work extended beyond the website itself. I automated the processing of product illustrations, improving content management efficiency <strong>tenfold</strong>. I also built a QR code system that gave buyers product information in <strong>16 languages</strong>.</p>
+				<p>During my time on the project, Gvinico welcomed <strong>90+ producers</strong>, added <strong>400+ products</strong> to the catalogue and increased deliveries by <strong>50%</strong>.</p>
+			</div>
+			<p class="gvsharamoff__credit">I also designed and developed this interactive case study and created its five original After&nbsp;Effects + Lottie animations by hand.</p>
+			<a class="gvsharamoff__link" href="https://www.sharamoff.com/">More work by Ihar Sharamau</a>
+		</div>
+	</section>
 </main>
-
-
-
-
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -505,9 +517,6 @@
 <script src="js/gsap-animation.js"></script>
 <script src="js/fancybox.umd.js"></script>
 <script src="js/function.js"></script>
-
-
-
 
 </body>
 </html>

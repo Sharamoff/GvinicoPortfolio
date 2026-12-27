@@ -10,9 +10,11 @@
 
 ## Protected heading animations
 
-The owner created the five heading animations by hand. Preserve `hdr-logo.lottie`, `hdr-illustration.lottie`, `hdr-map.lottie`, `hdr-schemes.lottie`, and `hdr-socialmedia.lottie` in `SRC/animation/` and their copies in `BUILD/animation/` byte for byte. Never edit, re-export, optimize, recompress, or replace them. Preserve their original design source files as well.
+The owner created the five original heading animations by hand. Preserve `hdr-logo.lottie`, `hdr-illustration.lottie`, `hdr-map.lottie`, `hdr-schemes.lottie`, and `hdr-socialmedia.lottie` in `SRC/animation/` and their copies in `BUILD/animation/` byte for byte. Never edit, re-export, optimize, recompress, or replace them. Preserve their original design source files as well.
 
 Keep responsive layout and scroll effects in the surrounding HTML, SCSS, and JavaScript. Preserve the artwork’s aspect ratio and original timing. When changing asset handling, compare source hashes before and after the change and check the built copies against the originals.
+
+The separate Case study heading uses [hdr-intro.json](../animations/hdr-intro.json). Package it as `animations/intro.json` with the animation ID `intro` in `manifest.json` inside `SRC/animation/hdr-intro.lottie`. Run `gulp animation:build` to copy it to `BUILD/`.
 
 ## Editing the page
 

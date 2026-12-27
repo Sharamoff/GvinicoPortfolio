@@ -51,20 +51,11 @@
 .gvpage__content {
 	width: 100%;
 	min-width: 0;
-	font-weight: 400;
 	text-wrap: pretty;
 	line-height: 1.4;
 
-	h2 {
-		margin: 0;
-		font: 50px / 1 $font-family-big;
-
-		@media (width <= $size-md), (height <= $size-sm) {
-			margin: 0 0 -4px;
-			font-size: 42px;
-			text-align: center;
-		}
-
+	@media (width <= $size-md), (height <= $size-sm) {
+		h2 { margin-bottom: -4px; text-align: center; }
 	}
 
 	p {
@@ -125,10 +116,13 @@
 
 }
 
+#volume-pricing { scroll-margin-top: 32px; }
+
 .gvpage__links {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 10px;
-	align-items: center;
+	align-items: stretch;
 	justify-content: space-between;
 	width: calc(100% - 60px);
 	max-width: 1200px;
@@ -142,31 +136,36 @@
 		padding-top: 30px;
 	}
 
-	> a {
-		display: flex;
-		gap: 10px;
-		min-width: 167px;
-		align-items: center;
-		justify-content: center;
-		background-color: $c-red;
-		color: $c-white;
-		font: 30px / 1 $font-family-big;
-		letter-spacing: normal;
-		padding: 10px 14px;
-		border-radius: 4px;
+	@media (width <= $size-sm), (height <= $size-sm) {
+		> a { flex: 1 1 165px; }
+	}
+}
 
-		@media (width <= $size-sm), (height <= $size-sm) {
-			font-size: 22px;
-		}
+.gvpage__links > a, .gvsharamoff__link {
+	display: flex;
+	gap: 10px;
+	min-width: 0;
+	max-width: 100%;
+	text-align: center;
+	align-items: center;
+	justify-content: center;
+	background-color: $c-red;
+	color: $c-white;
+	font: 30px / 1 $font-family-big;
+	letter-spacing: normal;
+	padding: 10px 14px;
+	border-radius: 4px;
 
-		&:hover {
-			background-color: $c-gray;
-		}
+	@media (width <= $size-sm), (height <= $size-sm) {
+		font-size: 22px;
+	}
 
-		span {
-			font-size: 18px;
-		}
+	&:hover, &:focus-visible {
+		background-color: $c-gray;
+	}
 
+	span {
+		font-size: 18px;
 	}
 
 }

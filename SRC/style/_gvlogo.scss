@@ -1,19 +1,29 @@
 #gvlogo {
 	position: relative;
-	background: linear-gradient(to right, $c-gray 50%, $c-white 50%);
+	background: linear-gradient(to right, $c-gray var(--heading-center), $c-white var(--heading-center));
 }
 
 .content-gvlogo {
 	min-height: 100svh;
 	display: grid;
 	grid-auto-columns: 1fr;
-	grid-template-columns: repeat(2, 1fr);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	grid-template-rows: auto 0.7fr 1.3fr;
 	gap: 0;
 	grid-template-areas:
     "hdr-content hdr-content"
     "gvlogo__tl gvlogo__tr"
     "gvlogo__bl gvlogo__br";
+
+	// Match the section gradient's midpoint across the entire bottom row.
+	@media (width > $size-sm) {
+		&::before {
+			content: "";
+			grid-row: gvlogo__bl;
+			grid-column: 1 / -1;
+			background: linear-gradient(to right, $c-white var(--heading-center), $c-red var(--heading-center));
+		}
+	}
 
 	@media (width <= $size-sm) {
 		grid-template-columns: 1fr;
@@ -34,25 +44,21 @@
 
 .gvlogo__tl {
 	grid-area: gvlogo__tl;
-	background-color: $c-gray;
 	color: $c-white;
 }
 
 .gvlogo__tr {
 	grid-area: gvlogo__tr;
-	background-color: $c-white;
 	color: $c-gray;
 }
 
 .gvlogo__bl {
 	grid-area: gvlogo__bl;
-	background-color: $c-white;
 	color: $c-gray;
 }
 
 .gvlogo__br {
 	grid-area: gvlogo__br;
-	background-color: $c-red;
 	color: $c-white;
 }
 
@@ -82,11 +88,10 @@
 
 
 @media (width <= $size-sm) {
-
-	.gvlogo__bl {
-		background-color: $c-gray-lighter;
-	}
-
+	.gvlogo__tl { background-color: $c-gray; }
+	.gvlogo__tr { background-color: $c-white; }
+	.gvlogo__bl { background-color: $c-gray-lighter; }
+	.gvlogo__br { background-color: $c-red; }
 }
 
 
@@ -125,4 +130,21 @@
 		width: 150px;
 	}
 
+}
+
+@include wide-scene {
+	.content-gvlogo {
+		grid-template-rows: auto minmax(min-content, 0.7fr) minmax(0, 1.3fr);
+
+		@media (width > $size-md) {
+			.td--problem { padding-right: min(10vw, 165px); }
+			.td--solution { padding-left: min(10vw, 165px); }
+		}
+	}
+
+	.gvlogo__bl, .gvlogo__br {
+		padding-block: min(10vw, 16svh) min(40px, 5svh);
+		img { max-height: 100%; object-fit: contain; }
+	}
+	.gvlogo-biglogo { width: min(18vw, 30svh, 300px); }
 }

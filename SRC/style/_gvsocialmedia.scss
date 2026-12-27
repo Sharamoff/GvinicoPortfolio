@@ -141,7 +141,7 @@
 	.sa--lll { opacity: 0.2; }
 }
 
-@include desktop-scene {
+@include wide-scene {
 	.content-gvsocialmedia {
 		grid-template-rows: auto auto minmax(0, 1fr);
 	}

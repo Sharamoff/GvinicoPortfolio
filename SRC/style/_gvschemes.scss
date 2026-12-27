@@ -111,7 +111,7 @@
 
 }
 
-@include desktop-scene {
+@include wide-scene {
 	.content-gvschemes {
 		display: grid;
 		grid-template-rows: auto auto minmax(0, 1fr);

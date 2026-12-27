@@ -45,7 +45,7 @@
 		background-size: auto clamp(240px, 100vw, 480px);
 	}
 
-	.taskdesc p { color: $c-white; }
+	.taskdesc p, .taskdesc h2 { color: $c-white; }
 
 	.a--outher {
 		display: block;
@@ -125,7 +125,7 @@
 
 }
 
-@include desktop-scene {
+@include wide-scene {
 	.gvmap__c {
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr);

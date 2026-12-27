@@ -1,6 +1,6 @@
 #gvillustration {
 	position: relative;
-	background: linear-gradient(to right, $c-gray-lighter 50%, $c-white 50%);
+	background: linear-gradient(to right, $c-gray-lighter var(--heading-center), $c-white var(--heading-center));
 
 	@media (width <= $size-sm) {
 		background: $c-gray-lighter;

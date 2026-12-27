@@ -2,6 +2,7 @@
 
 Gvinico is a single-page case study in [Ihar Sharamau’s portfolio](https://www.sharamoff.com/). The Georgian wine project has closed. The page preserves the work on its visual identity, illustrations, interface, and motion design. See the [project overview](../README.md).
 
+- [English copy](case-study-copy.md) covers the portfolio introduction, design decisions, gallery captions and links.
 - [Architecture](architecture.md) maps sections to styles, scripts, and assets.
 - [Project rules](rules.md) cover editing, protected artwork, and verification.
 - [Mobile layout and motion](motion-review.md) describes the implemented interaction modes, timing, and browser checks.

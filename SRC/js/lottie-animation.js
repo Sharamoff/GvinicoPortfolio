@@ -1,5 +1,17 @@
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Keep CSS rounding in device pixels when zoom or the active monitor changes.
+function syncHeadingPixel() {
+  const ratio = window.devicePixelRatio || 1;
+  const style = document.documentElement.style;
+  style.setProperty("--heading-pixel", 1 / ratio + "px");
+  // Whole CSS pixels also prevent WebKit rounding the canvas on 3x screens.
+  const step = Number.isInteger(ratio) && ratio % 2 ? 2 : 2 / ratio;
+  style.setProperty("--heading-step", step + "px");
+  matchMedia("(resolution: " + ratio + "dppx)").addEventListener("change", syncHeadingPixel, { once: true });
+}
+syncHeadingPixel();
+
 // Let the players keep their own clocks. Scrolling controls visibility only.
 function managePlayback(element, player, still, onEntry) {
   let visible = false;
