@@ -89,12 +89,15 @@
 	nav {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 10px;
+		align-items: center;
+		margin-top: 30px;
+		gap: 15px;
+		.gvmap__link { margin-top: 0; }
 	}
-	.gvmap__link { margin: 0; }
+	p:last-of-type { margin-bottom: 0; }
 }
 
-@media (width <= $size-sm) and (height <= 700px), (height <= $size-sm) {
+@media (width <= $size-sm) and (height <= 760px), (height <= $size-sm) {
 	.content-gvintro .hdr-animation { --heading-width: min(100%, 230px, 48svh); }
 	.gvintro__title, .gvintro__summary {
 		padding: 8px 4vw;
@@ -104,31 +107,71 @@
 	.gvintro__title { font-size: 29px; }
 	.gvintro__title span:first-child { font-size: 50px; margin: 0.05em 0; }
 	.gvintro__summary p { margin-bottom: 8px; }
-	.gvintro__summary nav { gap: 6px; }
 }
 
 @media (height <= 400px), (width <= $size-xs) and (height <= 520px) {
 	.gvintro__title, .gvintro__summary { padding: 5px 3vw; }
 	.gvintro__summary { font-size: 14px; line-height: 1.2; }
-	.gvintro__summary .gvmap__link { font-size: 21px; padding: 4px 7px; }
+
 	.gvintro__summary p { margin-bottom: 5px; }
 	.content-gvintro .hdr-animation { --heading-width: min(100%, 38svh); }
 }
 
-@media (width <= $size-sm) and (orientation: landscape) and (height <= 400px) {
-	.gvintro__title { display: block; font-size: 26px; }
-	.gvintro__title span:first-child { display: inline; font-size: 40px; margin-right: 6px; }
+@media (width > $size-sm) and (width <= $size-md) and (height <= 720px) {
+	.gvintro__summary { padding: 6px 2vw; font-size: 15px; line-height: 1.2; }
+	.content-gvintro .hdr-animation { --heading-width: min(50vw, 52svh); }
 }
 
-@media (width > $size-sm) and (width <= $size-md) and (height <= 640px) {
-	.gvintro__summary { padding-inline: 3vw; }
-	.gvintro__summary .gvmap__link { font-size: 21px; padding: 4px 7px; }
-}
-
-@media (width > $size-sm) and (height <= 360px) {
-	.gvintro__summary {
-		padding: 2px 2vw;
-		nav { gap: 4px; }
-		.gvmap__link { font-size: 20px; padding: 3px 6px; }
+@media (width <= $size-sm), (height <= $size-sm) {
+	.gvintro__title, .gvintro__summary {
+		align-items: center;
+		text-align: center;
 	}
+	.gvintro__title span:first-child { letter-spacing: -0.1rem; }
+	.gvintro__summary nav { justify-content: center; }
+}
+
+// On short phones the title shares one line and the actions wrap in two columns.
+@media (width <= 359px) and (height <= 640px), (width <= 520px) and (height <= 555px) {
+	.content-gvintro .hdr-animation { --heading-width: 130px; }
+	.gvintro__title { display: block; font-size: 22px; line-height: 1; }
+	.gvintro__title span:first-child { display: inline; margin-right: 5px; font-size: 32px; }
+	.gvintro__summary { padding: 6px 10px; font-size: 14px; line-height: 1.2; }
+	.gvintro__summary nav {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: stretch;
+	}
+}
+
+// Use the full width for copy and actions on landscape phones.
+@media (orientation: landscape) and (height <= $size-sm) {
+	.content-gvintro {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		grid-template-areas: "hdr-content" "title" "summary";
+		.hdr-animation { --heading-width: min(38svh, 165px); }
+	}
+	.gvintro__title {
+		display: block;
+		background: $c-white;
+		font-size: 26px;
+		padding: 3px 3vw;
+		span:first-child { display: inline; margin-right: 8px; font-size: 32px; }
+	}
+	.gvintro__summary {
+		display: flex;
+		background: $c-gray;
+		padding: 6px 2vw;
+		font-size: 14px;
+		line-height: 1.2;
+		p { max-width: none; margin-bottom: 5px; }
+	}
+}
+
+@media (orientation: landscape) and (height <= 350px) and (width <= 520px) {
+	.content-gvintro .hdr-animation { --heading-width: 100px; }
+	.gvintro__title { padding-block: 0; }
+	.gvintro__summary { padding-block: 3px; font-size: 13px; line-height: 1.16; }
 }

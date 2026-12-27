@@ -16,13 +16,13 @@ npm install
 npx gulp
 ```
 
-Gulp builds the site, starts BrowserSync at [localhost:3001](http://localhost:3001), and watches for changes. Internet access is required for CDN dependencies. Press Ctrl+C to stop the server.
+Gulp builds the site, starts BrowserSync at [localhost:3001](http://localhost:3001), and watches for changes. The runtime loads local libraries and fonts. External destinations and the interactive map require internet access. Press Ctrl+C to stop the server.
 
 Run `npx gulp build` for a single build or `npx gulp --tasks-simple` to list tasks without writing files. [package.json](../package.json) defines no npm start or test scripts.
 
 ## Build pipeline
 
-The [Gulp configuration](../gulpfile.js) runs six tasks in parallel during `build`. Each can also run independently, for example `npx gulp style:build`.
+The [Gulp configuration](../gulpfile.js) runs seven tasks in parallel during `build`. Each can also run independently, for example `npx gulp style:build`.
 
 | Task | Input | Processing and output |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ The [Gulp configuration](../gulpfile.js) runs six tasks in parallel during `buil
 | `style:build` | `SRC/style/*.*css` | Sass, Autoprefixer, CSS minification → `BUILD/css/` |
 | `js:build` | `SRC/js/*.js` | Rigger, Uglify → `BUILD/js/` |
 | `image:build` | `SRC/img/**/*.*` | Copy to `BUILD/img/` |
+| `vendor:build` | `SRC/vendor/**/*` | Copy browser libraries, WASM, fonts and licences to `BUILD/vendor/` |
 | `animation:build` | `SRC/animation/**/*.*` | Copy to `BUILD/animation/` |
 
 The HTML, JavaScript, and style watchers include subdirectories. Their build tasks read only top-level entries in the corresponding source directories. To include a nested file, import it, use a Rigger include, or update the input pattern.
@@ -47,3 +48,5 @@ npx gulp build
 The clean task returns the promise from the named `rimraf` export in rimraf 6. It also works when the output directory is already absent. The build recreates `BUILD/`, which Git tracks.
 
 Run `npx gulp static:build` to update only the root assets. With `npx gulp` running, adding or changing a matching file in the root of `SRC/` triggers this task automatically.
+
+Deploy the entire build with WebAssembly served as `application/wasm`. Check the social preview at `img/gvinico-share.jpg`. Both PDF links use the original `Gvinico Website Screenshots.pdf`. Preserve its image quality and filename.

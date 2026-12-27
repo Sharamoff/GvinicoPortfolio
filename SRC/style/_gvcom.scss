@@ -79,7 +79,7 @@
 .gvcom__links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12px;
+	gap: 0 15px;
 
 	@media (width <= $size-md), (height <= $size-sm) {
 		justify-content: center;
@@ -88,15 +88,7 @@
 	a {
 		color: $c-red;
 		background-color: $c-white;
-		padding: 8px 12px;
 		border-radius: 3px;
-		font: 1.5rem/1.1 $font-family-big;
-		letter-spacing: normal;
-
-		&:hover {
-			background-color: $c-gray;
-			color: $c-white;
-		}
 	}
 }
 
@@ -115,4 +107,28 @@
 		h2 { font-size: 36px; }
 	}
 	.gvcom__links { justify-content: flex-start; }
+}
+
+// In the two-column layout, the heading sets the row height even when it wraps.
+@media (width > $size-md) and (height > $size-sm),
+       (width > $size-sm) and ($size-sm < height <= 760px) {
+	.content-gvcom {
+		grid-template-rows: auto auto;
+		row-gap: 0;
+	}
+	.gvcom__logo {
+		grid-area: 1 / 1;
+		align-self: center;
+		// Half the square logo on each side keeps it out of the row sizing.
+		margin-block: -50%;
+	}
+	.gvcom__content {
+		grid-area: 1 / 2 / 3;
+		display: grid;
+		grid-template-rows: subgrid;
+		h2 { margin: 0; }
+		@media (width > $size-md) {
+			> div { padding-top: 18px; }
+		}
+	}
 }

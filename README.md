@@ -22,7 +22,7 @@ The page presents an end-to-end design-engineering approach: visual identity, il
 - Native touch scrolling with CSS Scroll Snap and IntersectionObserver reveals
 - BrowserSync for local development and live reload
 
-Some browser-side libraries are loaded from CDNs; an internet connection is therefore required to view all animations locally.
+The site serves fonts and animation libraries locally. External project links and the interactive map require an internet connection.
 
 See the [development guide](docs/README.md) for the architecture, motion behavior, and protected heading assets.
 

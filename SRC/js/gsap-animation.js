@@ -1,36 +1,103 @@
-// Native scrolling and visible content are the baseline, including when a CDN fails.
+// Layer the original images in the phone. Wheel, swipe and keys share one index.
 const posts = document.querySelector("#posts");
 const slides = Array.from(posts.children);
-const carousel = posts.parentElement;
-const controls = carousel.querySelectorAll("button");
+// Decorative slots stay fixed as the images in the phone crossfade.
+const previews = [-3, -2, -1, 1, 2, 3].map(offset => {
+  const slot = document.createElement("div");
+  slot.className = "post-preview";
+  slot.setAttribute("aria-hidden", "true");
+  slot.style.setProperty("--offset", offset);
+  const image = document.createElement("img");
+  image.alt = "";
+  slot.append(image);
+  posts.append(slot);
+  return { image, offset };
+});
+let index = -1;
+let postPin = null;
 
-function nativeCarousel(reduced) {
-  const [previous, next] = controls;
-  const controller = new AbortController();
-  const options = { signal: controller.signal };
-  const update = () => {
-    previous.disabled = posts.scrollLeft <= 1;
-    next.disabled = posts.scrollLeft + posts.clientWidth >= posts.scrollWidth - 1;
-  };
-
-  controls.forEach(button => {
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      posts.scrollBy({
-        left: posts.clientWidth * (button === previous ? -1 : 1),
-        behavior: reduced ? "instant" : "smooth"
-      });
-    }, options);
+function showPost(next) {
+  next = Math.max(0, Math.min(slides.length - 1, next));
+  if (next === index) return;
+  index = next;
+  for (const { image, offset } of previews) {
+    const source = slides[(index + offset + slides.length) % slides.length];
+    image.src = source.firstElementChild.src;
+  }
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("sa--active", i === index);
+    slide.setAttribute("aria-hidden", String(i !== index));
   });
-  posts.addEventListener("scroll", update, options);
-  window.addEventListener("resize", update, options);
-  update();
+}
+showPost(0);
 
-  return () => {
-    controller.abort();
-    controls.forEach(button => { button.hidden = true; });
-    posts.scrollLeft = 0;
-  };
+// Manual input must also move the scroll position through the pinned section.
+function selectPost(next) {
+  const previous = index;
+  showPost(next);
+  if (!postPin || previous === index) return;
+
+  const progress = index / (slides.length - 1);
+  const top = postPin.start + progress * (postPin.end - postPin.start);
+  if (caseScroller) caseScroller.scrollTo(top, { immediate: true });
+  else window.scrollTo({ top, behavior: "instant" });
+  ScrollTrigger.update();
+}
+
+function wrapPost(next) {
+  return ((next % slides.length) + slides.length) % slides.length;
+}
+
+let drag;
+posts.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  posts.setPointerCapture(event.pointerId);
+  drag = { x: event.clientX, start: index };
+});
+posts.addEventListener("pointermove", event => {
+  if (!drag || !posts.hasPointerCapture(event.pointerId)) return;
+  const distance = drag.x - event.clientX;
+  const step = Math.max(64, slides[0].clientWidth * 0.4);
+  const next = drag.start + Math.round(distance / step);
+  const wrap = event.pointerType === "mouse" || (event.pointerType === "touch" && !postPin);
+  selectPost(wrap ? wrapPost(next) : next);
+});
+posts.addEventListener("lostpointercapture", () => { drag = null; });
+document.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const arrow = event.key === "ArrowRight" || event.key === "ArrowLeft";
+  if (!arrow && event.target !== posts) return;
+  if (event.target.closest("input, textarea, select, [contenteditable], [role=dialog], .case-index")) return;
+  const nav = document.querySelector(".case-index");
+  if (nav.dataset.section !== "gvsocialmedia" || nav.querySelector('[aria-expanded="true"]')) return;
+  const keys = { ArrowRight: wrapPost(index + 1), ArrowLeft: wrapPost(index - 1), Home: 0, End: slides.length - 1 };
+  if (!Object.hasOwn(keys, event.key)) return;
+  event.preventDefault();
+  selectPost(keys[event.key]);
+});
+
+let wheelTime = 0;
+posts.addEventListener("wheel", event => {
+  if (event.ctrlKey) return;
+  const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+  if (postPin && !horizontal) return;
+  const step = Math.sign(horizontal ? event.deltaX : event.deltaY);
+  if (index + step < 0 || index + step >= slides.length) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.timeStamp - wheelTime < 300) return;
+  wheelTime = event.timeStamp;
+  selectPost(index + step);
+}, { passive: false });
+
+function desktopCarousel() {
+  postPin = ScrollTrigger.create({
+    ...pinOptions("#gvsocialmedia", 6),
+    onUpdate(self) {
+      showPost(Math.round(self.progress * (slides.length - 1)));
+    }
+  });
+  return () => { postPin = null; };
 }
 
 function nativeReveals() {
@@ -63,7 +130,7 @@ function pinOptions(trigger, screens) {
 function scene(trigger, screens) {
   return gsap.timeline({
     defaults: { ease: "power2.out" },
-    scrollTrigger: { ...pinOptions(trigger, screens), scrub: 0.35 }
+    scrollTrigger: { ...pinOptions(trigger, screens), scrub: 0.5 }
   });
 }
 
@@ -73,75 +140,45 @@ function artworkScenes(wide) {
       .from(".gvlogo-biglogo img", { opacity: 0, scale: 0.5, rotation: -360, ease: "power2.inOut" });
   }
 
-  scene("#gvillustration", 2.4)
-    .from(".ill-l > div", { y: 50, opacity: 0, duration: 1, stagger: 0.5 })
-    .from(".ill-r > div", { y: 600, opacity: 0, duration: 1, stagger: 0.6 }, "-=1")
-    .from(".blockill-stains", { xPercent: 110, opacity: 0, duration: 2 })
+  scene("#gvillustration", 1.8)
+    .from(".ill-l > div", { y: 50, opacity: 0, duration: 1, stagger: 0.38, ease: "power3.out" })
+    .from(".ill-r > div", { y: 360, opacity: 0, duration: 1, stagger: 0.45, ease: "power3.out" }, "-=1")
+    .from(".blockill-stains", { xPercent: 110, opacity: 0, duration: 1.4 }, "-=0.3")
+    .to({}, { duration: 1.3 });
+
+  scene("#gvmap", 0.8)
+    .from(".map-animation", { "--map-entry-y": "100px", opacity: 0, duration: 1 })
     .to({}, { duration: 1 });
 
-  scene("#gvmap", 1)
-    .from(".map-animation", { y: 100, opacity: 0, duration: 1 })
-    .to({}, { duration: 1 });
-
-  scene("#gvschemes", 3)
-    .from(".gvschemes__s img", { y: 70, opacity: 0, duration: 0.6, stagger: 0.24 })
+  scene("#gvschemes", 1.6)
+    .from(".gvschemes__s img", { y: 70, opacity: 0, duration: 0.6, stagger: 0.09 })
     .to({}, { duration: 2 });
-}
-
-function desktopCarousel() {
-  // Wrap only the three neighbors on either side. Each post exists once in the DOM.
-  const positions = ["sa--active", "sa--l", "sa--ll", "sa--lll"];
-  const state = { index: 0 };
-  let current = -1;
-  const clear = () => slides.forEach(slide => {
-    slide.classList.remove(...positions);
-    slide.style.removeProperty("order");
-  });
-  const render = () => {
-    const index = Math.round(state.index);
-    if (current === index) return;
-    current = index;
-    clear();
-    const radius = positions.length - 1;
-    for (let offset = -radius; offset <= radius; offset++) {
-      const slide = slides[(index + offset + slides.length) % slides.length];
-      slide.style.order = offset;
-      slide.classList.add(positions[Math.abs(offset)]);
-    }
-  };
-
-  carousel.classList.add("is-pinned-carousel");
-  posts.removeAttribute("tabindex");
-  render();
-  scene("#gvsocialmedia", 3)
-    .to(state, { index: slides.length - 1, duration: slides.length - 1, ease: "none", onUpdate: render }, 2)
-    .to({}, { duration: 2 });
-
-  return () => {
-    clear();
-    carousel.classList.remove("is-pinned-carousel");
-    posts.tabIndex = 0;
-  };
 }
 
 function desktopReveals() {
+  gsap.from(".results > div", { opacity: 0, y: 12, duration: 0.5, stagger: 0.1,
+    scrollTrigger: { trigger: ".results", start: "top 94%", once: true } });
   gsap.utils.toArray("[data-reveal], .darr-scroll--first, .darr-scroll--sec").forEach(element => {
     const direction = element.dataset.reveal;
-    const distance = element.matches("#gvpages .block-gvpage") ? 132 : 32;
+    const distance = element.matches("#gvpages .block-gvpage") ? 132 : 18;
     gsap.from(element, {
       x: direction === "left" ? -distance : direction === "right" ? distance : 0,
       y: direction === "down" ? -22 : direction === "up" || !direction ? 24 : 0,
       opacity: 0,
-      duration: 0.65,
+      duration: 0.42,
       ease: "power3.out",
       scrollTrigger: { trigger: element, start: "top 94%", once: true }
     });
   });
 }
 
+// Section navigation shares the desktop scroller only while its media query matches.
+let caseScroller = null;
+
 function smoothScroll() {
   if (!window.Lenis) return;
   const lenis = new Lenis({ duration: 1, prevent: node => node.classList.contains("fancybox__container") });
+  caseScroller = lenis;
   const tick = time => lenis.raf(time * 1000);
   const resize = () => lenis.resize();
   lenis.on("scroll", ScrollTrigger.update);
@@ -150,6 +187,7 @@ function smoothScroll() {
   return () => {
     gsap.ticker.remove(tick);
     ScrollTrigger.removeEventListener("refresh", resize);
+    caseScroller = null;
     lenis.destroy();
   };
 }
@@ -163,20 +201,15 @@ if (window.gsap && window.ScrollTrigger) {
     reduced: "(prefers-reduced-motion: reduce)"
   }, ({ conditions }) => {
     if (!conditions.desktop || conditions.reduced) {
-      const stopCarousel = nativeCarousel(conditions.reduced);
-      const stopReveals = !conditions.reduced && nativeReveals();
-      return () => {
-        stopCarousel();
-        if (stopReveals) stopReveals();
-      };
+      return conditions.reduced ? undefined : nativeReveals();
     }
 
     const stopScroll = smoothScroll();
     artworkScenes(conditions.wide);
     const stopCarousel = desktopCarousel();
-    for (const section of ["#gvcomingsoon", "#gvcom"]) {
-      ScrollTrigger.create({ ...pinOptions(section, 0.5), anticipatePin: 1 });
-    }
+    // A wrapped drag jumps six viewports. Predictive pinning would cover the last post.
+    ScrollTrigger.create(pinOptions("#gvcomingsoon", 0.5));
+    ScrollTrigger.create({ ...pinOptions("#gvcom", 0.5), anticipatePin: 1 });
     desktopReveals();
     ScrollTrigger.refresh();
     return () => {
@@ -184,6 +217,4 @@ if (window.gsap && window.ScrollTrigger) {
       if (stopScroll) stopScroll();
     };
   });
-} else {
-  nativeCarousel(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }

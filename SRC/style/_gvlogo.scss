@@ -4,6 +4,7 @@
 }
 
 .content-gvlogo {
+	position: relative;
 	min-height: 100svh;
 	display: grid;
 	grid-auto-columns: 1fr;
@@ -45,6 +46,7 @@
 .gvlogo__tl {
 	grid-area: gvlogo__tl;
 	color: $c-white;
+	h2 { color: inherit; }
 }
 
 .gvlogo__tr {
@@ -69,10 +71,6 @@
 	justify-content: center;
 	align-items: center;
 	padding: 40px;
-
-	@media (width > $size-md) and (height > $size-sm) {
-		padding-top: min(10vw, 170px);
-	}
 
 	img {
 		width: 100%;
@@ -99,7 +97,9 @@
 .gvlogo-biglogo	{
 	display: block;
 	position: absolute;
-	top: 50%;
+	grid-row: 3;
+	grid-column: 1 / -1;
+	top: 0;
 	left: 50%;
 	transform: translate(-50%, -50%);
 	width: min(18vw, 300px);
@@ -111,6 +111,7 @@
 	}
 
 	img {
+		display: block;
 		width: 100%;
 		height: auto;
 		border-radius: 50%;
@@ -143,8 +144,11 @@
 	}
 
 	.gvlogo__bl, .gvlogo__br {
-		padding-block: min(10vw, 16svh) min(40px, 5svh);
-		img { max-height: 100%; object-fit: contain; }
+		padding-block: min(40px, 5svh);
+		img { display: block; max-height: 100%; object-fit: contain; }
 	}
-	.gvlogo-biglogo { width: min(18vw, 30svh, 300px); }
+	.gvlogo-biglogo {
+		width: auto;
+		height: min(18vw, 30svh, 300px, 55%);
+	}
 }

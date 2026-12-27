@@ -1,4 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=League+Gothic&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@font-face {
+  font-family: Nunito;
+  src: url("../vendor/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "League Gothic";
+  src: url("../vendor/league.woff2") format("woff2");
+  font-display: swap;
+}
 
 * {
   letter-spacing: -0.03rem;
@@ -22,25 +32,3 @@ BODY {
   }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

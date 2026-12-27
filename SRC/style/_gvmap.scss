@@ -80,6 +80,7 @@
 }
 
 .map-animation {
+	pointer-events: none;
 	grid-column: 1 / -1;
 	align-self: center;
 	width: 100%;
@@ -92,37 +93,13 @@
 	@media (width <= $size-md), (height <= $size-sm) {
 		max-width: none;
 		margin: 15px auto 30px;
+		translate: 0 calc(50px - 12%);
 	}
 
 	@media (width <= $size-sm) {
-		margin-left: -18%;
-		width: 120%;
+		width: 100%;
+		translate: 0 calc(50px - 16%);
 	}
-}
-
-
-.gvmap__link {
-	display: inline-block;
-	text-decoration: none;
-	color: $c-red;
-	background-color: $c-white;
-	padding: 4px 10px;
-	border-radius: 3px;
-	font: 1.8rem / 1 $font-family-big;
-	letter-spacing: normal;
-	margin-top: 14px;
-	margin-left: -3px;
-
-	@media (width <= $size-md), (height <= $size-sm) {
-		font-size: 1.6rem;
-		margin-top: 10px;
-	}
-
-	&:hover {
-		background-color: transparentize(#000, 0.5);
-		color: $c-white;
-	}
-
 }
 
 @include wide-scene {
@@ -134,8 +111,12 @@
 	.map-animation {
 		width: 100%;
 		max-width: 1100px;
-		height: 100%;
-		aspect-ratio: auto;
+		align-self: start;
+		aspect-ratio: 1400 / 720;
+		max-height: 100%;
 		margin: 0 auto;
+		// Align the artwork with the action above it, including the paragraph and caption gutters.
+		--map-entry-y: 0px;
+		translate: 0 calc(var(--map-entry-y) - 42px - .5rem - 10px);
 	}
 }

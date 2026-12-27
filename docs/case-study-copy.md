@@ -30,7 +30,7 @@ Gvinico connected Georgian wineries with international distributors through a wh
 
 As **lead designer and front-end developer**, I led UX/UI design, information architecture and visual identity. I customised the Shopify theme with Liquid, created the illustrations and built an interactive SVG map of Georgia’s wine regions.
 
-**Explore the buying experience** · **View website screenshots (PDF)** · **Explore the Figma file**
+**Explore the buying experience** · **View website screenshots (PDF)** · **Explore the Figma file** · **Project impact**
 
 ### Logo redesign
 
@@ -88,7 +88,7 @@ I developed reusable templates and created **more than 100 social media assets**
 
 The original website is no longer online
 
-**Explore the project archive ↓**
+**But... ↓**
 
 ### The marketplace
 
@@ -125,11 +125,15 @@ On the product page, I brought together vintage selection, availability, volume 
 
 **Design, development and impact**
 
-My work extended beyond the website itself. I automated the processing of product illustrations, improving content management efficiency **tenfold**. I also built a QR code system that gave buyers product information in **16 languages**.
+I automated the processing of product illustrations, making content management **10 times more efficient**. I also built a QR code system that gave buyers product information in **16 languages**.
 
-During my time on the project, Gvinico welcomed **90+ producers**, added **400+ products** to the catalogue and increased deliveries by **50%**.
+During my time at Gvinico, the marketplace grew.
 
-I also designed and developed this interactive case study and created its five original Lottie animations by hand.
+- **90+** Producers joined
+- **400+** Products added
+- **50%** Increase in deliveries
+
+I also designed and developed this interactive case study and created its five original After Effects + Lottie animations by hand.
 
 **More work by Ihar Sharamau**
 
@@ -137,7 +141,7 @@ I also designed and developed this interactive case study and created its five o
 
 - Use sentence case for Fancybox captions and two-digit numbering for sequences, such as “Winery profile 01”. Keep captions identical in the individual galleries and the combined gallery.
 
-- Keep the combined gallery count in sync with the 27 entries in `screenshots-00`. Test the PDF and both in-page links with motion enabled.
+- Keep the combined gallery count in sync with the 27 entries in `screenshots-00`. Test the PDF and all in-page links with motion enabled.
 - The standalone interactive map uses an absolute URL so it also opens from a local build. Its public page and the portfolio responded during this review.
 - Test external links in a fresh browser session. The updated Figma link displayed the designs to guests in both WebKit and Chrome Incognito. The sign-up prompt did not block viewing. Keep the PDF alongside Figma in the introduction.
 - The archived homepage displayed the catalogue without authentication in WebKit. A repeat visit timed out. Check the content of the capture before sharing it.

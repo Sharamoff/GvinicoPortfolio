@@ -1,4 +1,4 @@
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Keep CSS rounding in device pixels when zoom or the active monitor changes.
 function syncHeadingPixel() {
@@ -13,7 +13,7 @@ function syncHeadingPixel() {
 syncHeadingPixel();
 
 // Let the players keep their own clocks. Scrolling controls visibility only.
-function managePlayback(element, player, still, onEntry) {
+function managePlayback(element, player, still, onEntry, finished) {
   let visible = false;
   let entering = true;
   function sync() {
@@ -24,7 +24,7 @@ function managePlayback(element, player, still, onEntry) {
     } else if (visible && !document.hidden) {
       if (entering && onEntry) onEntry();
       entering = false;
-      player.play();
+      if (!finished?.()) player.play();
     } else {
       player.pause();
     }
@@ -58,7 +58,8 @@ animation.addEventListener("DOMLoaded", () => {
 });
 
 // Keep the tested renderer. Version 0.85.0 can reuse detached image data after resizing in WebKit.
-import("https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.62.0/+esm").then(({ DotLottie }) => {
+import("../vendor/dotlottie.js").then(({ DotLottie }) => {
+  DotLottie.setWasmUrl(new URL("../vendor/dotlottie-player.wasm", import.meta.url).href);
   function initialize(canvas) {
     const name = canvas.id.replace(/-lottie$/, "");
     const player = new DotLottie({
@@ -68,10 +69,18 @@ import("https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.62.0/+esm").th
       loop: true,
       renderConfig: { autoResize: true, freezeOnOffscreen: false }
     });
+    let done = false;
+    player.addEventListener("frame", ({ currentFrame }) => {
+      if (!done && currentFrame >= player.totalFrames / 2) {
+        done = true;
+        player.pause();
+      }
+    });
     player.addEventListener("load", () => {
       managePlayback(canvas, player,
         () => player.setFrame(Math.floor(player.totalFrames / 2)),
-        () => player.setFrame(0)
+        () => { done = false; player.setFrame(0); },
+        () => done
       );
     });
     function retry() {

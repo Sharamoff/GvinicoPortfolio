@@ -47,6 +47,8 @@ const config = {
 	logPrefix: "Sharamoff"
 };
 
+gulp.task('vendor:build', () => gulp.src('SRC/vendor/**/*').pipe(gulp.dest('BUILD/vendor/')));
+
 gulp.task('html:build', () => {
 	return gulp.src(path.src.html)
 		.pipe(rigger())
@@ -94,6 +96,7 @@ gulp.task('animation:build', () => {
 });
 
 gulp.task('build', gulp.parallel(
+		'vendor:build',
 		'html:build',
 		'static:build',
 		'js:build',
@@ -107,6 +110,7 @@ gulp.task('build', gulp.parallel(
 gulp.task('watch', () => {
 	gulp.watch(path.src.static,       gulp.series('static:build'));
 	gulp.watch(path.watch.html,       gulp.series('html:build'));
+	gulp.watch('SRC/vendor/**/*', gulp.series('vendor:build'));
 	gulp.watch(path.watch.js,         gulp.series('js:build'));
 	gulp.watch(path.watch.style,      gulp.series('style:build'));
 	gulp.watch(path.watch.img, 	      gulp.series('image:build'));

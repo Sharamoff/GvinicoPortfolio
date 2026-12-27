@@ -238,7 +238,7 @@ a {
 		@media (hover: hover) and (pointer: fine) {
 			.hdr-animation { --heading-width: min(100%, 766px, 62svh); }
 		}
-		.taskdesc, .gvschemes__c .taskdesc {
+		.taskdesc {
 			padding: 10px clamp(16px, 5vw, 130px);
 			@media (max-width: 992px), (max-height: 700px) {
 				padding: 10px 3vw;
