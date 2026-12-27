@@ -17,12 +17,14 @@ The page presents an end-to-end design-engineering approach: visual identity, il
 - HTML5 and SCSS/CSS
 - JavaScript
 - [Gulp 4](https://gulpjs.com/) build workflow
-- GSAP with ScrollTrigger and Draggable for scroll-driven interaction
+- GSAP with ScrollTrigger and Lenis for desktop scrolling
 - Lottie / dotLottie and Bodymovin for animation
-- WOW.js for mobile reveal effects
+- Native touch scrolling with CSS Scroll Snap and IntersectionObserver reveals
 - BrowserSync for local development and live reload
 
 Some browser-side libraries are loaded from CDNs; an internet connection is therefore required to view all animations locally.
+
+See the [development guide](docs/README.md) for the architecture, motion behavior, and protected heading assets.
 
 ## Project structure
 
@@ -54,7 +56,7 @@ npx gulp build
 
 ## Build pipeline
 
-Gulp compiles SCSS, applies Autoprefixer, minifies CSS, processes HTML and JavaScript through Rigger, and copies image and animation assets from `SRC/` to `BUILD/`.
+Gulp compiles SCSS, applies Autoprefixer, minifies CSS, processes HTML and JavaScript through Rigger, and copies root files, images, and animation assets from `SRC/` to `BUILD/`.
 
 ## Status
 

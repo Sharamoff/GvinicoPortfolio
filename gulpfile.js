@@ -8,18 +8,19 @@ const
 	rigger = require('gulp-rigger'),
 	uglify = require('gulp-uglify'),
 	cssmin = require('gulp-clean-css'),
-	rimraf = require('rimraf'),
+	{ rimraf } = require('rimraf'),
 	browserSync = require('browser-sync').create();
 
 const path = {
 	build: {
-		html:       'BUILD/',
+		root:       'BUILD/',
 		js:         'BUILD/js/',
 		css:        'BUILD/css/',
 		img:        'BUILD/img/',
 		animation:  'BUILD/animation/',
 	},
 	src: {
+		static:     'SRC/*.{png,ico,svg,webmanifest,pdf}',
 		html:       'SRC/*.html',
 		js:         'SRC/js/*.js',
 		style:      'SRC/style/*.*css',
@@ -49,7 +50,13 @@ const config = {
 gulp.task('html:build', () => {
 	return gulp.src(path.src.html)
 		.pipe(rigger())
-		.pipe(gulp.dest(path.build.html))
+		.pipe(gulp.dest(path.build.root))
+		.pipe(browserSync.stream())
+});
+
+gulp.task('static:build', () => {
+	return gulp.src(path.src.static)
+		.pipe(gulp.dest(path.build.root))
 		.pipe(browserSync.stream())
 });
 
@@ -88,6 +95,7 @@ gulp.task('animation:build', () => {
 
 gulp.task('build', gulp.parallel(
 		'html:build',
+		'static:build',
 		'js:build',
 		'style:build',
 		'image:build',
@@ -97,6 +105,7 @@ gulp.task('build', gulp.parallel(
 
 
 gulp.task('watch', () => {
+	gulp.watch(path.src.static,       gulp.series('static:build'));
 	gulp.watch(path.watch.html,       gulp.series('html:build'));
 	gulp.watch(path.watch.js,         gulp.series('js:build'));
 	gulp.watch(path.watch.style,      gulp.series('style:build'));
@@ -110,9 +119,7 @@ gulp.task('webserver', () => {
 });
 
 
-gulp.task('clean', (cb) => {
-	rimraf(path.clean, cb);
-});
+gulp.task('clean', () => rimraf(path.clean));
 
 
 gulp.task('default', gulp.series('build', gulp.parallel('webserver', 'watch')));

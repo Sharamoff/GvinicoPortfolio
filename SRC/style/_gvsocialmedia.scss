@@ -6,7 +6,7 @@
 .content-gvsocialmedia {
 	min-height: 100svh;
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	grid-template-rows: repeat(2, min-content) 1fr;
 	gap: 0;
 	grid-template-areas:
@@ -16,20 +16,17 @@
 
 	@media (width <= $size-sm) {
 		min-height: auto;
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas:
     "hdr-content"
     "gvsocialmedia__tl"
     "gvsocialmedia__tr"
     "gvsocialmedia__c";
 
-		@media (height <= $size-sm) {
-			min-height: auto;
-		}
 
 	}
 
-	@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+	@media (height <= $size-sm), (hover: none), (pointer: coarse) {
 		min-height: auto;
 	}
 
@@ -63,133 +60,109 @@
 }
 
 .gvsocialmedia__c {
+	// Native dimensions of sm-bk.webp, with a 268 x 476 image starting at y = 54.
+	--frame: 764px;
 	grid-area: gvsocialmedia__c;
 	position: relative;
+	min-width: 0;
+	height: calc(var(--frame) * 709 / 764);
 	overflow: hidden;
-	display: flex;
-	justify-content: center;
-	align-items: start;
-	background: url("../img/sm-bk.webp") 50% top no-repeat;
-	background-size: 764px auto;
-
-	@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
-		min-height: 704px;
-	}
+	background: url("../img/sm-bk.webp") center top / var(--frame) auto no-repeat;
 
 	@media (width <= $size-sm) {
-		display: block;
-		background-size: 600px auto;
-		min-height: 557px;
+		--frame: min(154vw, 600px);
 	}
 
-	@media (height <= $size-sm) {
-		display: block;
-		background-size: 460px auto;
-		min-height: 360px;
+	@media (width > $size-sm) and (height <= $size-sm) {
+		--frame: 460px;
 	}
-
-	img {
-		width: 100%;
-		height: auto;
-	}
-
 }
 
 .socialmedia-animation {
 	display: flex;
-	justify-content: center;
-	gap: 0 40px;
-	width: 100%;
-	height: auto;
-	margin: 0 auto;
-	overflow: hidden;
-	position: relative;
-	min-height: 400px;
+	padding-top: calc(var(--frame) * 54 / 764);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar { display: none; }
 }
 
 .sa {
-	margin-top: 54px;
-	display: none;
-
-	@media (width <= $size-sm) {
-		margin-top: 42px;
-	}
-
-	@media (height <= $size-sm) {
-		margin-top: 28px;
-	}
+	flex: 0 0 100%;
+	scroll-snap-align: center;
 
 	img {
-		width: 268px;
+		display: block;
+		width: calc(var(--frame) * 268 / 764);
 		height: auto;
+		margin: auto;
 		border-radius: 6px;
-
-		@media (width <= $size-sm) {
-			width: 210px;
-		}
-
-		@media (height <= $size-sm) {
-			width: 164px;
-		}
-
 	}
-
-	&.sa--active {
-		display: block !important;
-		padding-left: 60px;
-		padding-right: 60px;
-		z-index: 10;
-		transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-	}
-
-	&.sa--l {
-		-webkit-filter: grayscale(100%);
-		filter: grayscale(100%);
-		opacity: 0.6;
-		z-index: 5;
-	}
-
-	&.sa--ll {
-		-webkit-filter: grayscale(100%);
-		filter: grayscale(100%);
-		opacity: 0.4;
-		z-index: 3;
-	}
-
-	&.sa--lll {
-		-webkit-filter: grayscale(100%);
-		filter: grayscale(100%);
-		opacity: 0.2;
-		z-index: 1;
-	}
-
 }
 
+.tscroll {
+	position: absolute;
+	z-index: 1;
+	top: 41%;
+	transform: translateY(-50%);
+	width: min(20%, 87px);
+	height: 48px;
+	border: 0;
+	cursor: pointer;
+	background: transparent center / contain no-repeat;
+	opacity: 0.75;
 
-
-@media (width <= $size-sm), (height <= $size-sm) {
-
-	.tscroll {
-		position: absolute;
-		z-index: 99;
-		top: 38%;
-		height: 35px;
-		width: 87px;
-		opacity: 0.66;
-
-		&.tscroll--right {
-			right: 5px;
-			background-image: url("../img/i-tscroll-r.svg");
-			background-size: cover;
-		}
-
-		&.tscroll--left {
-			left: 5px;
-			background-image: url("../img/i-tscroll-l.svg");
-			background-size: cover;
-		}
-
-	}
-
+	&:disabled { opacity: 0.2; cursor: default; }
+	&--right { right: 5px; background-image: url("../img/i-tscroll-r.svg"); }
+	&--left { left: 5px; background-image: url("../img/i-tscroll-l.svg"); }
 }
 
+.is-pinned-carousel {
+	.tscroll { display: none; }
+	.socialmedia-animation {
+		overflow: hidden;
+		justify-content: center;
+		gap: 40px;
+		scroll-snap-type: none;
+	}
+
+	.sa {
+		display: none;
+		flex: none;
+		filter: grayscale(1);
+	}
+
+	.sa--active, .sa--l, .sa--ll, .sa--lll { display: block; }
+	.sa--active { filter: none; padding: 0 60px; }
+	.sa--l { opacity: 0.6; }
+	.sa--ll { opacity: 0.4; }
+	.sa--lll { opacity: 0.2; }
+}
+
+@include desktop-scene {
+	.content-gvsocialmedia {
+		grid-template-rows: auto auto minmax(0, 1fr);
+	}
+
+	.gvsocialmedia__tl, .gvsocialmedia__tr { min-height: 0; }
+
+	.gvsocialmedia__c {
+		container-type: size;
+		height: auto;
+		background: none;
+	}
+
+	// The frame and all posts share the height left after the heading and captions.
+	.socialmedia-animation {
+		--frame: min(764px, calc(100cqh * 764 / 709));
+		height: 100%;
+		background: url("../img/sm-bk.webp") center top / var(--frame) auto no-repeat;
+	}
+
+	.is-pinned-carousel .socialmedia-animation {
+		gap: calc(var(--frame) * 40 / 764);
+		.sa--active { padding: 0 calc(var(--frame) * 60 / 764); }
+	}
+}

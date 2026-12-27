@@ -1,35 +1,85 @@
-import {DotLottie} from "https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web/+esm";
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const animations = {
-	'hdr-logo-lottie': new DotLottie({
-		autoplay: true,
-		loop: true,
-		canvas: document.querySelector('#hdr-logo-lottie'),
-		src: "animation/hdr-logo.lottie"
-	}),
-	'hdr-illustration-lottie': new DotLottie({
-		autoplay: true,
-		loop: true,
-		canvas: document.querySelector('#hdr-illustration-lottie'),
-		src: "animation/hdr-illustration.lottie"
-	}),
-	'hdr-map-lottie': new DotLottie({
-		autoplay: true,
-		loop: true,
-		canvas: document.querySelector('#hdr-map-lottie'),
-		src: "animation/hdr-map.lottie"
-	}),
-	'hdr-schemes-lottie': new DotLottie({
-		autoplay: true,
-		loop: true,
-		canvas: document.querySelector('#hdr-schemes-lottie'),
-		src: "animation/hdr-schemes.lottie"
-	})
-	,
-	'hdr-socialmedia-lottie': new DotLottie({
-		autoplay: true,
-		loop: true,
-		canvas: document.querySelector('#hdr-socialmedia-lottie'),
-		src: "animation/hdr-socialmedia.lottie"
-	})
-};
+// Let the players keep their own clocks. Scrolling controls visibility only.
+function managePlayback(element, player, still, onEntry) {
+  let visible = false;
+  let entering = true;
+  function sync() {
+    if (reduced.matches) {
+      player.pause();
+      still();
+      entering = true;
+    } else if (visible && !document.hidden) {
+      if (entering && onEntry) onEntry();
+      entering = false;
+      player.play();
+    } else {
+      player.pause();
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      // Edge contact counts as intersection even when the canvas is entirely below the fold.
+      visible = entry.intersectionRatio >= 0.01;
+      if (!visible) entering = true;
+      sync();
+    }, { threshold: 0.01 });
+    observer.observe(element);
+  } else {
+    visible = true;
+  }
+  reduced.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  sync();
+}
+
+const map = document.getElementById("map-lottie");
+const animation = window.lottie.loadAnimation({
+  container: map,
+  loop: true,
+  autoplay: false,
+  path: "animation/map.json"
+});
+animation.addEventListener("DOMLoaded", () => {
+  managePlayback(map, animation, () => animation.goToAndStop(Math.floor(animation.totalFrames / 2), true));
+});
+
+// Keep the tested renderer. Version 0.85.0 can reuse detached image data after resizing in WebKit.
+import("https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.62.0/+esm").then(({ DotLottie }) => {
+  function initialize(canvas) {
+    const name = canvas.id.replace(/-lottie$/, "");
+    const player = new DotLottie({
+      canvas,
+      src: "animation/" + name + ".lottie",
+      autoplay: false,
+      loop: true,
+      renderConfig: { autoResize: true, freezeOnOffscreen: false }
+    });
+    player.addEventListener("load", () => {
+      managePlayback(canvas, player,
+        () => player.setFrame(Math.floor(player.totalFrames / 2)),
+        () => player.setFrame(0)
+      );
+    });
+    function retry() {
+      player.removeEventListener("loadError", retry);
+      player.load({ src: "animation/" + name + ".lottie", autoplay: false, loop: true });
+    }
+    player.addEventListener("loadError", retry);
+  }
+
+  const headings = document.querySelectorAll("canvas.hdr-animation");
+  if (!("IntersectionObserver" in window)) {
+    headings.forEach(initialize);
+    return;
+  }
+  const preload = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      preload.unobserve(entry.target);
+      initialize(entry.target);
+    });
+  }, { rootMargin: "250px 0px" });
+  headings.forEach(canvas => preload.observe(canvas));
+});

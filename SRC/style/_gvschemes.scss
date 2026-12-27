@@ -6,7 +6,7 @@
 .content-gvschemes {
 	min-height: 100svh;
 
-	@media (height <= $size-sm) {
+	@media (width <= $size-sm), (height <= $size-sm) {
 		min-height: auto;
 	}
 
@@ -66,7 +66,7 @@
 
 .gvschemes__s {
 	display: grid;
-	grid-template-columns: repeat(8, minmax(80px, 140px));
+	grid-template-columns: repeat(8, minmax(0, 140px));
 	grid-template-rows: auto;
 	gap: 10px;
 	justify-content: center;
@@ -75,7 +75,7 @@
 	padding: 5px 15px 30px 15px;
 
 	@media (width <= $size-md) {
-		grid-template-columns: repeat(6, minmax(80px, 140px));
+		grid-template-columns: repeat(6, minmax(0, 140px));
 
 		.xl--hidden {
 			display: none;
@@ -84,7 +84,7 @@
 	}
 
 	@media (width <= $size-sm) {
-		grid-template-columns: repeat(4, minmax(80px, 140px));
+		grid-template-columns: repeat(4, minmax(0, 140px));
 		padding: 15px;
 
 		.xl--hidden {
@@ -111,20 +111,28 @@
 
 }
 
+@include desktop-scene {
+	.content-gvschemes {
+		display: grid;
+		grid-template-rows: auto auto minmax(0, 1fr);
+		.hdr-content { grid-area: auto; }
+	}
 
+	.gvschemes__s {
+		max-height: none;
+		grid-template-columns: repeat(8, minmax(0, 140px));
+		grid-template-rows: repeat(4, minmax(0, 1fr));
+		gap: clamp(4px, 1svh, 10px);
+		padding-bottom: 64px;
 
+		.xl--hidden { display: block; }
 
+		> div {
+			height: 100%;
+			min-height: 0;
+			aspect-ratio: auto;
+		}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+		img { display: block; }
+	}
+}

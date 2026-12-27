@@ -64,6 +64,10 @@
 	align-items: center;
 	padding: 40px;
 
+	@media (width > $size-md) and (height > $size-sm) {
+		padding-top: min(10vw, 170px);
+	}
+
 	img {
 		width: 100%;
 		max-width: 600px;
@@ -93,23 +97,11 @@
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	width: 300px;
+	width: min(18vw, 300px);
 	height: auto;
 	aspect-ratio: 1 / 1;
 
-	@media (width <= $size-xl) {
-		width: 250px;
-	}
-
-	@media (width <= $size-lg) {
-		width: 180px;
-	}
-
-	@media (width <= $size-sm) {
-		display: none;
-	}
-
-	@media (height <= $size-sm) {
+	@media (width <= $size-md), (height <= $size-sm) {
 		display: none;
 	}
 
@@ -134,7 +126,3 @@
 	}
 
 }
-
-
-
-

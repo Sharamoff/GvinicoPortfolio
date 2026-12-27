@@ -10,7 +10,6 @@ BODY {
 
 HTML {
 	height: 100%;
-	scroll-behavior: smooth;
 }
 
 * {
@@ -18,18 +17,11 @@ HTML {
 }
 
 .container {
-  min-height: auto;
-  overflow: hidden;
+	overflow: hidden;
 }
 
 .content {
-  position: relative;
-	min-height: 100svh;
-
-	@media (width <= $size-sm), (height <= $size-sm) {
-		min-height: auto;
-	}
-
+	position: relative;
 }
 
 
@@ -58,6 +50,22 @@ a {
 
 }
 
+@mixin tablet-screen {
+	@media (width > $size-sm) and (height > $size-sm) and (pointer: coarse),
+	       (width > $size-sm) and (height > $size-sm) and (hover: none) {
+		@content;
+	}
+}
+
+@include tablet-screen {
+	// Match the existing top padding of the first caption to double the gap.
+	.hdr-content { padding-bottom: 10px; }
+
+	@media (width <= $size-md) {
+		.content:not(#gvillustration) .hdr-content { padding-bottom: 20px; }
+	}
+}
+
 .hdr-animation {
 	width: 100%;
 	max-width: 766px;
@@ -65,9 +73,14 @@ a {
 	margin: 0 auto;
 	aspect-ratio: 766 / 250;
 
+	@include tablet-screen {
+		width: 50%;
+		max-width: 383px;
+	}
+
 	@media (width <= $size-sm), (height <= $size-sm) {
-		height: 100px;
-		width: auto;
+		width: min(100%, 306.4px);
+		height: auto;
 	}
 
 }
@@ -86,7 +99,7 @@ a {
 		text-align: center;
 	}
 
-	@media (height <= $size-sm) {
+	@media (width > $size-sm) and (height <= $size-sm) {
 		padding: 15px 30px;
 	}
 
@@ -139,7 +152,7 @@ a {
 		background-image: url("../img/i-touch.svg");
 	}
 
-	@media (width <= $size-sm) {
+	@media (width <= $size-sm), (height <= $size-sm), (hover: none), (pointer: coarse) {
 		display: none;
 	}
 
@@ -183,4 +196,31 @@ a {
 .pswp {
 	overscroll-behavior: none;
 	touch-action: none;
+}
+
+@mixin desktop-scene {
+	@media (min-width: 577px) and (min-height: 577px) and (hover: hover) and (pointer: fine) {
+		@content;
+	}
+}
+
+// Allocate space for the heading and copy before sizing the artwork.
+@include desktop-scene {
+	.content-gvillustration, .content-gvmap {
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.content-gvillustration, .content-gvmap, .content-gvschemes, .content-gvsocialmedia {
+		height: 100svh;
+
+		.hdr-animation { max-width: min(766px, 62svh); }
+		.taskdesc, .gvschemes__c .taskdesc {
+			padding: 10px clamp(16px, 5vw, 130px);
+			@media (max-width: 992px), (max-height: 700px) {
+				padding: 8px 3vw;
+				font-size: 16px;
+				p { line-height: 1.25; }
+			}
+		}
+	}
 }
