@@ -13,7 +13,7 @@ function syncHeadingPixel() {
 syncHeadingPixel();
 
 // Let the players keep their own clocks. Scrolling controls visibility only.
-function managePlayback(element, player, still, onEntry, finished) {
+function managePlayback(element, player, still, onEntry) {
   let visible = false;
   let entering = true;
   function sync() {
@@ -24,17 +24,19 @@ function managePlayback(element, player, still, onEntry, finished) {
     } else if (visible && !document.hidden) {
       if (entering && onEntry) onEntry();
       entering = false;
-      if (!finished?.()) player.play();
+      player.play();
     } else {
       player.pause();
     }
   }
 
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver(entries => {
       // Edge contact counts as intersection even when the canvas is entirely below the fold.
-      visible = entry.intersectionRatio >= 0.01;
-      if (!visible) entering = true;
+      for (const entry of entries) {
+        visible = entry.intersectionRatio >= 0.01;
+        if (!visible) entering = true;
+      }
       sync();
     }, { threshold: 0.01 });
     observer.observe(element);
@@ -47,47 +49,56 @@ function managePlayback(element, player, still, onEntry, finished) {
 }
 
 const map = document.getElementById("map-lottie");
-const animation = window.lottie.loadAnimation({
-  container: map,
-  loop: true,
-  autoplay: false,
-  path: "animation/map.json"
-});
-animation.addEventListener("DOMLoaded", () => {
-  managePlayback(map, animation, () => animation.goToAndStop(Math.floor(animation.totalFrames / 2), true));
-});
+if (window.lottie) {
+  const animation = window.lottie.loadAnimation({
+    container: map,
+    renderer: "svg",
+    loop: true,
+    autoplay: false,
+    path: "animation/map.json"
+  });
+  animation.addEventListener("DOMLoaded", () => {
+    managePlayback(map, animation, () => animation.goToAndStop(Math.floor(animation.totalFrames / 2), true));
+  });
+}
+
+function showHeadingText(canvas) {
+  const label = document.createElement("span");
+  label.id = canvas.id;
+  label.className = "hdr-animation hdr-fallback";
+  label.textContent = canvas.getAttribute("aria-label");
+  canvas.replaceWith(label);
+}
 
 // Keep the tested renderer. Version 0.85.0 can reuse detached image data after resizing in WebKit.
 import("../vendor/dotlottie.js").then(({ DotLottie }) => {
   DotLottie.setWasmUrl(new URL("../vendor/dotlottie-player.wasm", import.meta.url).href);
   function initialize(canvas) {
     const name = canvas.id.replace(/-lottie$/, "");
-    const player = new DotLottie({
-      canvas,
-      src: "animation/" + name + ".lottie",
+    const options = {
+      src: canvas.dataset.src || "animation/" + name + ".lottie",
       autoplay: false,
       loop: true,
       renderConfig: { autoResize: true, freezeOnOffscreen: false }
-    });
-    let done = false;
-    player.addEventListener("frame", ({ currentFrame }) => {
-      if (!done && currentFrame >= player.totalFrames / 2) {
-        done = true;
-        player.pause();
-      }
-    });
+    };
+    const player = new DotLottie({ canvas, ...options });
     player.addEventListener("load", () => {
       managePlayback(canvas, player,
         () => player.setFrame(Math.floor(player.totalFrames / 2)),
-        () => { done = false; player.setFrame(0); },
-        () => done
+        () => player.setFrame(0)
       );
     });
-    function retry() {
-      player.removeEventListener("loadError", retry);
-      player.load({ src: "animation/" + name + ".lottie", autoplay: false, loop: true });
-    }
-    player.addEventListener("loadError", retry);
+    let retried = false;
+    player.addEventListener("loadError", () => {
+      // Reloading the artwork cannot recover a failed WASM module.
+      if (player.isReady && !retried) {
+        retried = true;
+        player.load(options);
+        return;
+      }
+      player.destroy();
+      showHeadingText(canvas);
+    });
   }
 
   const headings = document.querySelectorAll("canvas.hdr-animation");
@@ -103,4 +114,7 @@ import("../vendor/dotlottie.js").then(({ DotLottie }) => {
     });
   }, { rootMargin: "250px 0px" });
   headings.forEach(canvas => preload.observe(canvas));
+}).catch(error => {
+  console.error("Could not initialise the heading renderer", error);
+  document.querySelectorAll("canvas.hdr-animation").forEach(showHeadingText);
 });

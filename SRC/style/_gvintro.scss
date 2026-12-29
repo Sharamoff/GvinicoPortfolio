@@ -15,21 +15,17 @@
 	min-height: 100svh;
 	line-height: 1.45;
 
-	@media (hover: hover) and (pointer: fine) and (width > $size-sm) and (height > $size-sm) {
-		.hdr-animation { --heading-width: min(100%, 766px, 62svh); }
-	}
-
 	@media (width <= $size-sm) {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto 1fr;
 		grid-template-areas: "hdr-content" "title" "summary";
 
-		.gvintro__title { background: $c-white; }
+		.gvintro__overview { background: $c-white; }
 		.gvintro__summary { background: $c-gray; }
 	}
 }
 
-.gvintro__title, .gvintro__summary {
+.gvintro__overview, .gvintro__summary {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -62,8 +58,33 @@
 	}
 }
 
+.gvintro__overview { grid-area: title; }
+
+.gvintro__facts {
+	display: grid;
+	gap: 8px;
+	margin: 24px 0 0;
+	line-height: 1.3;
+	div { display: grid; grid-template-columns: 5em 1fr; }
+	dt { font-weight: 700; color: $c-red; }
+	dd { margin: 0; }
+
+	@media (width <= $size-sm), (height <= $size-sm) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 16px;
+		margin-top: 12px;
+		div { display: flex; gap: 5px; }
+	}
+	@media (height <= 400px), (width <= 359px) {
+		font-size: 13px;
+		margin-top: 5px;
+		gap: 2px 12px;
+	}
+}
+
 .gvintro__title {
-	grid-area: title;
 	font: normal clamp(34px, 3.6vw, 68px)/1.06 $font-family-big;
 	text-wrap: balance;
 	margin: 0;
@@ -90,59 +111,80 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		margin-top: 30px;
+		margin-top: var(--action-gap);
 		gap: 15px;
 		.gvmap__link { margin-top: 0; }
 	}
 	p:last-of-type { margin-bottom: 0; }
 }
 
+// Share the two text start lines across columns, even when the copy wraps.
+@include wide-scene {
+	.content-gvintro {
+		grid-template-rows: auto 1fr auto auto auto 1fr;
+		grid-template-areas:
+			"hdr-content hdr-content"
+			". ."
+			"title summary"
+			"title summary"
+			"title summary"
+			". .";
+	}
+	.gvintro__overview, .gvintro__summary { align-items: start; }
+	.gvintro__title {
+		display: grid;
+		grid-row: 1 / 3;
+		grid-template-rows: subgrid;
+		align-items: start;
+		span:first-child { margin: 0 0 .2em; }
+	}
+	.gvintro__title span, .gvintro__summary p:first-child {
+		text-box: trim-start cap alphabetic;
+	}
+	.gvintro__summary > div { padding-bottom: var(--action-gap); }
+	.gvintro__summary nav { grid-row: 2 / 4; margin-top: 0; }
+}
+
+@include mobile-screen {
+	.gvintro__desktop-spacer { display: none; }
+	.content-gvintro .gvintro__overview { padding-top: var(--lottie-gap); }
+	.content-gvintro .gvintro__title span:first-child { margin-top: 0; }
+}
+
+@include tablet-screen {
+	// Keep any spare viewport height below both columns.
+	.content-gvintro { grid-template-rows: auto 0 auto auto auto 1fr; }
+	.content-gvintro .gvintro__summary { padding-top: var(--lottie-gap); }
+	// Keep the actions next to the copy even when the title is taller.
+	.gvintro__summary {
+		grid-template-rows: auto auto;
+		align-content: start;
+		nav { grid-row: auto; }
+	}
+}
+
 @media (width <= $size-sm) and (height <= 760px), (height <= $size-sm) {
-	.content-gvintro .hdr-animation { --heading-width: min(100%, 230px, 48svh); }
-	.gvintro__title, .gvintro__summary {
-		padding: 8px 4vw;
+	.gvintro__overview, .gvintro__summary {
+		padding: 16px 4vw;
 		font-size: 15px;
 		line-height: 1.25;
 	}
 	.gvintro__title { font-size: 29px; }
 	.gvintro__title span:first-child { font-size: 50px; margin: 0.05em 0; }
-	.gvintro__summary p { margin-bottom: 8px; }
 }
 
-@media (height <= 400px), (width <= $size-xs) and (height <= 520px) {
-	.gvintro__title, .gvintro__summary { padding: 5px 3vw; }
-	.gvintro__summary { font-size: 14px; line-height: 1.2; }
-
-	.gvintro__summary p { margin-bottom: 5px; }
-	.content-gvintro .hdr-animation { --heading-width: min(100%, 38svh); }
-}
-
-@media (width > $size-sm) and (width <= $size-md) and (height <= 720px) {
-	.gvintro__summary { padding: 6px 2vw; font-size: 15px; line-height: 1.2; }
-	.content-gvintro .hdr-animation { --heading-width: min(50vw, 52svh); }
+@media (width > $size-sm) and (width <= $size-md) and ($size-sm < height <= 720px) {
+	.gvintro__summary { padding-inline: 2vw; font-size: 15px; line-height: 1.2; }
+	.gvintro__overview, .gvintro__summary { padding-block: 6px; }
 }
 
 @media (width <= $size-sm), (height <= $size-sm) {
-	.gvintro__title, .gvintro__summary {
+	.gvintro__overview, .gvintro__summary {
 		align-items: center;
 		text-align: center;
 	}
-	.gvintro__title span:first-child { letter-spacing: -0.1rem; }
+	.gvintro__title span:first-child { letter-spacing: -0.03rem; }
 	.gvintro__summary nav { justify-content: center; }
-}
-
-// On short phones the title shares one line and the actions wrap in two columns.
-@media (width <= 359px) and (height <= 640px), (width <= 520px) and (height <= 555px) {
-	.content-gvintro .hdr-animation { --heading-width: 130px; }
-	.gvintro__title { display: block; font-size: 22px; line-height: 1; }
-	.gvintro__title span:first-child { display: inline; margin-right: 5px; font-size: 32px; }
-	.gvintro__summary { padding: 6px 10px; font-size: 14px; line-height: 1.2; }
-	.gvintro__summary nav {
-		width: 100%;
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		align-items: stretch;
-	}
 }
 
 // Use the full width for copy and actions on landscape phones.
@@ -151,27 +193,17 @@
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto 1fr;
 		grid-template-areas: "hdr-content" "title" "summary";
-		.hdr-animation { --heading-width: min(38svh, 165px); }
 	}
+	.gvintro__overview { display: flex; background: $c-white; padding: 16px 4vw; }
 	.gvintro__title {
 		display: block;
-		background: $c-white;
 		font-size: 26px;
-		padding: 3px 3vw;
 		span:first-child { display: inline; margin-right: 8px; font-size: 32px; }
 	}
 	.gvintro__summary {
 		display: flex;
 		background: $c-gray;
-		padding: 6px 2vw;
-		font-size: 14px;
-		line-height: 1.2;
-		p { max-width: none; margin-bottom: 5px; }
+		padding: 20px 4vw;
+		p { max-width: none; }
 	}
-}
-
-@media (orientation: landscape) and (height <= 350px) and (width <= 520px) {
-	.content-gvintro .hdr-animation { --heading-width: 100px; }
-	.gvintro__title { padding-block: 0; }
-	.gvintro__summary { padding-block: 3px; font-size: 13px; line-height: 1.16; }
 }

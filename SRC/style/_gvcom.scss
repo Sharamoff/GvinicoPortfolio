@@ -64,7 +64,9 @@
 
 	h2 {
 		margin: 0 0 18px;
-		font: clamp(36px, 4vw, 50px)/1.1 $font-family-big;
+		font-size: clamp(36px, 4vw, 50px);
+		font-weight: normal;
+		font-family: $font-family-big;
 		color: $c-white;
 
 		@media (width <= $size-md), (height <= $size-sm) {
@@ -130,5 +132,13 @@
 		@media (width > $size-md) {
 			> div { padding-top: 18px; }
 		}
+	}
+}
+
+@include mobile-screen {
+	.gvcom__content {
+		h2 { margin-bottom: 0; }
+		> div { padding-top: var(--heading-gap); }
+		p:first-child { margin-top: 0; }
 	}
 }

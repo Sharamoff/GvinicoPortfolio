@@ -1,97 +1,80 @@
 #gvschemes {
 	position: relative;
 	background-color: $c-white;
+	.i-scroll { display: none; }
 }
 
 .content-gvschemes {
-	min-height: 100svh;
-
-	@media (width <= $size-sm), (height <= $size-sm) {
-		min-height: auto;
-	}
-
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	height: auto;
+	@include mobile-screen { min-height: 100svh; grid-template-rows: auto auto 1fr; }
+	.hdr-content { grid-area: auto; }
 }
 
 .gvschemes__c {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: start;
-
 	@media (width <= $size-sm) {
 		display: block;
 		.td--solution { padding-block: 10px 5px; }
 	}
 }
 
-.gvschemes__s {
-	display: grid;
-	grid-template-columns: repeat(8, minmax(0, 140px));
-	grid-template-rows: auto;
-	gap: 10px;
-	justify-content: center;
-	align-content: center;
-	max-height: min-content;
-	padding: 5px 15px 30px 15px;
-
-	@media (width <= $size-md) {
-		grid-template-columns: repeat(6, minmax(0, 140px));
-
-		.xl--hidden {
-			display: none;
-		}
-
-	}
-
-	@media (width <= $size-sm) {
-		grid-template-columns: repeat(4, minmax(0, 140px));
-		padding: 15px;
-
-		.xl--hidden {
-			display: block;
-		}
-
-	}
-
-	@media (height <= $size-sm) {
-		padding: 15px;
-	}
-
-	> div {
-		width: 100%;
-		aspect-ratio: 1;
-
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: contain;
-		}
-
-	}
-
+.schemes-frame {
+	padding: 16px 8px 30px;
+	@include mobile-screen { align-self: center; }
 }
 
-@include wide-scene {
-	.content-gvschemes {
-		display: grid;
-		grid-template-rows: auto auto minmax(0, 1fr);
-		.hdr-content { grid-area: auto; }
+.gvschemes__s {
+	--columns: 3;
+	--gap: clamp(5px, 1vw, 10px);
+	max-width: calc(8 * 140px + 7 * var(--gap));
+	margin-inline: auto;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--gap);
+
+	@media (width > $size-sm) { --columns: 4; }
+	@media (width >= 700px) { --columns: 5; }
+	@media (width >= 840px) { --columns: 6; }
+	@media (width >= 980px) { --columns: 7; }
+	@media (width >= 1120px) { --columns: 8; }
+
+	> div {
+		width: min(140px, (100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+		min-width: 0;
 	}
+	img { display: block; width: 100%; height: auto; }
+}
 
+// The heading and both captions always precede the four rows of diagrams.
+@media (width >= 992px) and (height >= 680px) and (hover: hover) and (pointer: fine) {
+	.content-gvschemes {
+		height: 100svh;
+		grid-template-rows: auto auto minmax(0, 1fr);
+	}
+	.schemes-frame {
+		container-type: size;
+		display: grid;
+		place-items: center;
+		padding: 8px 16px 16px;
+	}
 	.gvschemes__s {
-		max-height: none;
-		grid-template-columns: repeat(8, minmax(0, 140px));
-		grid-template-rows: repeat(4, minmax(0, 1fr));
-		gap: clamp(4px, 1svh, 10px);
-		padding-bottom: 64px;
-
-		.xl--hidden { display: block; }
-
-		> div {
-			height: 100%;
-			min-height: 0;
-			aspect-ratio: auto;
+		--gap: clamp(5px, 1.5cqh, 10px);
+		--tile: min(140px, (100cqw - 7 * var(--gap)) / 8, (100cqh - 3 * var(--gap)) / 4);
+		display: grid;
+		grid-template-columns: repeat(8, var(--tile));
+		> div { width: auto; }
+	}
+	@media (height < 880px) {
+		.content-gvschemes .taskdesc {
+			font-size: 16px;
+			padding-block: 10px 0;
+			p { margin: 0; line-height: 1.25; }
+			.gvmap__link { vertical-align: top; }
 		}
-
-		img { display: block; }
 	}
 }

@@ -21,6 +21,11 @@
 
 }
 
+// Leave enough scroll range to align the last anchor even with the browser bars hidden.
+@include mobile-screen {
+	#gvsharamoff { min-height: 100lvh; }
+}
+
 .commingsoon {
 	flex: 1;
 	padding: clamp(20px, 6svh, 80px) 16px 12px;

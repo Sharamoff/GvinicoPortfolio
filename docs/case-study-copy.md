@@ -26,9 +26,15 @@ The opening establishes the product and role. The ordering section explains how 
 
 A B2B marketplace for Georgian wine
 
-Gvinico connected Georgian wineries with international distributors through a wholesale catalogue, winery profiles and wine guides.
+**Role** — Lead Designer & Front-end Developer
 
-As **lead designer and front-end developer**, I led UX/UI design, information architecture and visual identity. I customised the Shopify theme with Liquid, created the illustrations and built an interactive SVG map of Georgia’s wine regions.
+**Platform** — Shopify · Liquid · JavaScript · SVG
+
+**Timeline** — 2025
+
+Gvinico connected Georgian wineries with international distributors.
+
+I designed the buying experience and visual identity, customised the Shopify theme and built an interactive map of Georgia’s wine regions.
 
 **Explore the buying experience** · **View website screenshots (PDF)** · **Explore the Figma file** · **Project impact**
 
@@ -73,6 +79,8 @@ How could buyers understand the winemaking process without reading a lengthy tec
 **My approach**
 
 I created **more than 100 vector illustrations** and combined them into sequences showing each stage of production, from grape selection to fermentation and ageing. Buyers could follow the process directly on the product page.
+
+**View the product page**
 
 ### Social media
 

@@ -1,11 +1,17 @@
 #gvpages{
 	background-color: #D2B579;
-	padding: 60px 0 30px 30px;
+	padding: 0 0 30px 30px;
+
+	.hdr-content { margin-left: -30px; }
 
 	@media (width <= $size-md), (height <= $size-sm) {
-		padding: 1px 0;
+		padding: 0 0 1px;
+		.hdr-content { margin-left: 0; }
 	}
 
+	@include mobile-screen {
+		.hdr-content + .block-gvpage { margin-top: var(--lottie-gap); }
+	}
 }
 
 .block-gvpage{
@@ -55,7 +61,10 @@
 	line-height: 1.4;
 
 	@media (width <= $size-md), (height <= $size-sm) {
-		h2 { margin-bottom: -4px; text-align: center; }
+		h2 { text-align: center; }
+		@include desktop-scene {
+			h2 { margin-bottom: -4px; }
+		}
 	}
 
 	p {
@@ -125,7 +134,7 @@
 .gvpage__links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 15px;
+	gap: 0 10px;
 	align-items: stretch;
 	justify-content: space-between;
 	width: calc(100% - 60px);
@@ -140,8 +149,18 @@
 		padding-top: 0;
 	}
 
-	@media (width <= $size-sm), (height <= $size-sm) {
+	@include mobile-screen {
 		justify-content: center;
+	}
+}
+
+// The intro uses the same spacing once for its entire action group.
+:root {
+	--action-gap: 20px;
+	--action-height: 42px;
+	@media (width <= $size-sm), (height <= $size-sm), (pointer: coarse), (hover: none) {
+		--action-gap: 15px;
+		--action-height: 37px;
 	}
 }
 
@@ -155,7 +174,12 @@
 	letter-spacing: normal;
 	padding: 8px 14px;
 	gap: 15px;
-	margin-top: 30px;
+	margin-top: var(--action-gap);
+
+	@media (width <= $size-sm), (height <= $size-sm), (pointer: coarse), (hover: none) {
+		font: 24px/1 $font-family-big;
+		padding: 6px 14px 7px;
+	}
 
 	&:focus-visible {
 		color: $c-white;
@@ -166,6 +190,18 @@
 		color: $c-white;
 		background-color: #1A1C1F;
 	}
+}
+
+@include mobile-screen {
+	.taskdesc .gvmap__link { vertical-align: top; }
+	.gvcom__content p:last-of-type { margin-bottom: 0; }
+
+	.gvcom__links, .gvpage__links {
+		gap: 15px;
+		padding-top: var(--action-gap);
+		> a { margin-top: 0; }
+	}
+
 }
 
 .gvpage__links > a, .gvsharamoff__link, .gvmap__link {

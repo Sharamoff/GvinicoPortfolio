@@ -5,7 +5,6 @@ BODY {
 	@media (width <= $size-sm), (height <= $size-sm) {
 	    overflow-y: auto;
 	}
-
 }
 
 HTML {
@@ -41,12 +40,12 @@ a {
 	&:hover {
 		color: #1A1C1F;
 	}
-
 }
 
 
 .hdr-content {
 	grid-area: hdr-content;
+	min-width: 0;
 	display: flex;
 	justify-content: center;
 	align-items: start;
@@ -55,7 +54,37 @@ a {
 		width: 100%;
 		height: auto;
 	}
+}
 
+@mixin mobile-screen {
+	@media (width <= $size-sm), (height <= $size-sm), (pointer: coarse), (hover: none) {
+		@content;
+	}
+}
+
+@include mobile-screen {
+	.content { min-height: 100svh; }
+	:root {
+		--lottie-gap: 30px;
+		--heading-gap: 15px;
+	}
+
+	// Brake inertial swipes at section starts without locking long sections.
+	@media (prefers-reduced-motion: no-preference) {
+		html { scroll-snap-type: y mandatory; }
+		html.section-pause {
+			overflow-y: hidden;
+			main { touch-action: pan-x pinch-zoom; }
+		}
+		main > .content {
+			scroll-snap-align: start;
+			scroll-snap-stop: always;
+		}
+	}
+
+	// Give each pair of paragraphs a single gap, independent of the font size.
+	.content p:has(+ p) { margin-bottom: 0; }
+	.content p + p { margin-top: 15px; }
 }
 
 @mixin tablet-screen {
@@ -65,21 +94,21 @@ a {
 	}
 }
 
-@include tablet-screen {
-	// Match the existing top padding of the first caption to double the gap.
-	.hdr-content { padding-bottom: 10px; }
-
-	@media (width <= $size-md) {
-		.content:not(#gvillustration) .hdr-content { padding-bottom: 20px; }
+@include mobile-screen {
+	// Only the first caption sits below the canvas when the columns stack.
+	.content .taskdesc.td--problem { padding-top: var(--lottie-gap); }
+	@media (width > $size-sm) {
+		.content .taskdesc.td--solution { padding-top: var(--lottie-gap); }
 	}
 }
 
 .hdr-animation {
-	--heading-width: min(100%, 766px);
+	--heading-width: clamp(360px, 60vw, 610px);
+	flex: none;
 	width: var(--heading-width);
 	height: auto;
 	margin: 0 auto;
-	aspect-ratio: 766 / 250;
+	aspect-ratio: 610 / 200;
 
 	@supports (width: round(nearest, 50%, 1px)) {
 		width: round(down, var(--heading-width), var(--heading-step, 2px));
@@ -88,22 +117,44 @@ a {
 		// Preserve half-CSS-pixel origins when WebKit composites a Retina canvas.
 		transform: translateZ(0);
 	}
-	@include tablet-screen {
-		--heading-width: min(50%, 383px);
+	@media (hover: hover) and (pointer: fine) {
+		--heading-width: clamp(360px, min(85vw, 70svh), 610px);
 	}
 
 	@media (width <= $size-sm), (height <= $size-sm) {
-		--heading-width: min(100%, 306.4px);
-		height: auto;
+		--heading-width: 360px;
 	}
 
+	// Fit the artwork inside the minimum canvas on very narrow screens.
+	@media (width < 360px) {
+		height: 118px;
+		padding-inline: calc(180px - 50vw);
+		object-fit: contain;
+		object-position: center top;
+	}
 }
 
 
 
+.hdr-fallback {
+	display: grid;
+	place-items: center;
+	font: clamp(32px, 7vw, 56px)/1 $font-family-big;
+	color: $c-white;
+	background: $c-gray;
+	text-align: center;
+}
+
+body h2 {
+	line-height: 1;
+	text-wrap: balance;
+}
+
 .gvpage__content h2, .content-gvsharamoff h2 {
 	margin: 0;
-	font: 50px/1 $font-family-big;
+	font-size: 50px;
+	font-weight: normal;
+	font-family: $font-family-big;
 
 	@media (width <= $size-md), (height <= $size-sm) {
 		font-size: 42px;
@@ -129,7 +180,6 @@ a {
 	h2 {
 		margin: 0 auto 10px auto;
 		font-size: 1.8rem;
-		line-height: 1;
 		font-weight: normal;
 		font-family: $font-family-big;
 		text-transform: uppercase;
@@ -153,9 +203,13 @@ a {
 		}
 
 	}
-
 }
 
+
+@include mobile-screen {
+	.taskdesc h2, .gvpage__content h2 { margin-bottom: var(--heading-gap); }
+	.taskdesc h2 + p, .gvpage__content h2 + p { margin-top: 0; }
+}
 
 .i-scroll {
 	position: absolute;
@@ -177,7 +231,6 @@ a {
 	@media (width <= $size-sm), (height <= $size-sm), (hover: none), (pointer: coarse) {
 		display: none;
 	}
-
 }
 
 .darr-scroll--first, .darr-scroll--sec {
@@ -212,7 +265,6 @@ a {
 		}
 
 	}
-
 }
 
 .pswp {
@@ -226,25 +278,29 @@ a {
 	}
 }
 
+@mixin desktop-scene {
+	@media (width > $size-sm) and (height > $size-sm) and (hover: hover) and (pointer: fine) {
+		@content;
+	}
+}
+
 // Allocate space for the heading and copy before sizing the artwork.
-@include wide-scene {
+@include desktop-scene {
 	.content-gvillustration, .content-gvmap {
 		grid-template-rows: auto minmax(0, 1fr);
 	}
 
 	.content-gvlogo, .content-gvillustration, .content-gvmap, .content-gvschemes, .content-gvsocialmedia {
 		height: 100svh;
+	}
+}
 
-		@media (hover: hover) and (pointer: fine) {
-			.hdr-animation { --heading-width: min(100%, 766px, 62svh); }
-		}
+@include wide-scene {
+	.content-gvlogo, .content-gvillustration, .content-gvmap, .content-gvschemes, .content-gvsocialmedia {
 		.taskdesc {
 			padding: 10px clamp(16px, 5vw, 130px);
 			@media (max-width: 992px), (max-height: 700px) {
 				padding: 10px 3vw;
-				@include tablet-screen {
-					@media (width <= $size-md) { padding-top: 20px; }
-				}
 				font-size: 16px;
 				p { line-height: 1.25; }
 			}

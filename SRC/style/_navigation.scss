@@ -116,6 +116,19 @@ a:focus-visible, button:focus-visible {
 
 }
 
+// Keep the menu clear of the full-width lettering on small phones.
+@media (width <= 450px) {
+	.case-index {
+		top: auto;
+		bottom: max(6px, env(safe-area-inset-bottom));
+		#sections {
+			top: auto;
+			bottom: 52px;
+			max-height: calc(100dvh - 72px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+		}
+	}
+}
+
 @media (width > 1024px) and (height > 600px) and (hover: hover) and (pointer: fine) {
 	.case-index {
 		top: 50%;
@@ -172,9 +185,6 @@ a:focus-visible, button:focus-visible {
 	}
 }
 
-@media (width <= 410px) {
-	.hdr-animation { max-width: calc(100% - 112px); }
-}
 @media (prefers-reduced-motion: reduce) {
 	.i-scroll { display: none; }
 }

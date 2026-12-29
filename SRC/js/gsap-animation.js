@@ -80,7 +80,7 @@ let wheelTime = 0;
 posts.addEventListener("wheel", event => {
   if (event.ctrlKey) return;
   const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-  if (postPin && !horizontal) return;
+  if (!horizontal && (postPin || event.deltaY < 0)) return;
   const step = Math.sign(horizontal ? event.deltaX : event.deltaY);
   if (index + step < 0 || index + step >= slides.length) return;
   event.preventDefault();
@@ -94,6 +94,8 @@ function desktopCarousel() {
   postPin = ScrollTrigger.create({
     ...pinOptions("#gvsocialmedia", 6),
     onUpdate(self) {
+      // Upward anchor navigation can cross the pin without playing the posts backwards.
+      if (self.direction < 0 && self.progress > 0) return;
       showPost(Math.round(self.progress * (slides.length - 1)));
     }
   });
@@ -134,7 +136,7 @@ function scene(trigger, screens) {
   });
 }
 
-function artworkScenes(wide) {
+function artworkScenes(wide, pinSchemes) {
   if (wide) {
     scene("#gvlogo", 0.65)
       .from(".gvlogo-biglogo img", { opacity: 0, scale: 0.5, rotation: -360, ease: "power2.inOut" });
@@ -150,6 +152,7 @@ function artworkScenes(wide) {
     .from(".map-animation", { "--map-entry-y": "100px", opacity: 0, duration: 1 })
     .to({}, { duration: 1 });
 
+  if (!pinSchemes) return;
   scene("#gvschemes", 1.6)
     .from(".gvschemes__s img", { y: 70, opacity: 0, duration: 0.6, stagger: 0.09 })
     .to({}, { duration: 2 });
@@ -175,12 +178,68 @@ function desktopReveals() {
 // Section navigation shares the desktop scroller only while its media query matches.
 let caseScroller = null;
 
-function smoothScroll() {
+function smoothScroll(overview, gallery) {
   if (!window.Lenis) return;
-  const lenis = new Lenis({ duration: 1, prevent: node => node.classList.contains("fancybox__container") });
+  let pending = null;
+  let releaseAt = 0;
+  function clearPause() {
+    pending = null;
+    releaseAt = 0;
+  }
+  const lenis = new Lenis({
+    duration: 1,
+    prevent: node => node.classList.contains("fancybox__container"),
+    virtualScroll(input) {
+      if (input.event.type !== "wheel" || input.event.ctrlKey || !input.deltaY) return;
+      const direction = Math.sign(input.deltaY);
+      const current = Math.round(lenis.scroll);
+      if (pending && pending.direction !== direction) clearPause();
+      if (releaseAt) {
+        if (performance.now() < releaseAt) {
+          input.event.preventDefault();
+          return false;
+        }
+        clearPause();
+      }
+
+      // Stop at the nearest section start in the direction of travel.
+      const overviewTop = Math.round(overview.start);
+      const galleryTop = Math.round(gallery.start);
+      const top = direction > 0
+        ? (current < overviewTop ? overviewTop : galleryTop)
+        : (current > galleryTop ? galleryTop : overviewTop);
+      if ((top - current) * direction <= 0) return;
+      const distance = top - lenis.targetScroll;
+      if ((input.deltaY - distance) * direction >= 0) {
+        pending = { top, direction };
+        if (distance * direction <= 0) {
+          input.event.preventDefault();
+          return false;
+        }
+        input.deltaY = distance;
+      }
+    }
+  });
+  lenis.on("scroll", () => {
+    // Discard upward momentum and use the same arrival pause as the other sections.
+    // Menu animations track their current position, and manual post changes are instant.
+    if (postPin && lenis.direction < 0 && lenis.scroll > postPin.start && lenis.scroll < postPin.end
+        && (lenis.isScrolling === "native" || lenis.targetScroll < lenis.scroll)) {
+      pending = { top: Math.round(postPin.start), direction: -1 };
+      lenis.scrollTo(pending.top, { immediate: true });
+      return;
+    }
+    if (!pending) return;
+    const remaining = (pending.top - Math.round(lenis.scroll)) * pending.direction;
+    if (remaining < 0 || (releaseAt && remaining > 0)) clearPause();
+    else if (!remaining && !releaseAt) releaseAt = performance.now() + 300;
+  });
   caseScroller = lenis;
   const tick = time => lenis.raf(time * 1000);
-  const resize = () => lenis.resize();
+  const resize = () => {
+    clearPause();
+    lenis.resize();
+  };
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(tick);
   ScrollTrigger.addEventListener("refresh", resize);
@@ -196,6 +255,7 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add({
     all: "all",
+    pinSchemes: "(min-width: 992px) and (min-height: 680px)",
     wide: "(min-width: 769px) and (hover: hover) and (pointer: fine)",
     desktop: "(min-width: 577px) and (min-height: 577px) and (hover: hover) and (pointer: fine)",
     reduced: "(prefers-reduced-motion: reduce)"
@@ -204,12 +264,13 @@ if (window.gsap && window.ScrollTrigger) {
       return conditions.reduced ? undefined : nativeReveals();
     }
 
-    const stopScroll = smoothScroll();
-    artworkScenes(conditions.wide);
+    artworkScenes(conditions.wide, conditions.pinSchemes);
     const stopCarousel = desktopCarousel();
     // A wrapped drag jumps six viewports. Predictive pinning would cover the last post.
     ScrollTrigger.create(pinOptions("#gvcomingsoon", 0.5));
-    ScrollTrigger.create({ ...pinOptions("#gvcom", 0.5), anticipatePin: 1 });
+    const overview = ScrollTrigger.create({ trigger: "#gvcom", start: "top top" });
+    const gallery = ScrollTrigger.create({ trigger: "#gvpages", start: "top top" });
+    const stopScroll = smoothScroll(overview, gallery);
     desktopReveals();
     ScrollTrigger.refresh();
     return () => {

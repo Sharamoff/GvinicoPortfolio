@@ -5,7 +5,6 @@
 	@media (width <= $size-sm) {
 		background: $c-gray-lighter;
 	}
-
 }
 
 .content-gvillustration {
@@ -21,18 +20,12 @@
 
 	@media (width <= $size-sm) {
 		grid-template-columns: 1fr;
-		grid-template-rows: 100px auto auto;
-		min-height: auto;
+		grid-template-rows: auto auto auto;
 		grid-template-areas:
     "hdr-content"
     "gvillustration__l"
     "gvillustration__r";
 	}
-
-	@media (width > $size-sm) and (height <= $size-sm) {
-		min-height: auto;
-	}
-
 }
 
 .gvillustration__l,
@@ -45,7 +38,6 @@
 	@media (width <= $size-sm) {
 		background-color: $c-white;
 	}
-
 }
 
 .blockill-l, .blockill-r {
@@ -56,9 +48,18 @@
 	img { display: block; width: 100%; height: auto; }
 }
 
+.gvillustration__r .taskdesc.td--solution {
+	position: relative;
+	z-index: 2;
+	padding-bottom: 0;
+	p { margin-bottom: 0; }
+	.gvmap__link { vertical-align: top; }
+}
+
 .blockill-stains {
-	width: min(94%, 70svh);
-	margin-inline: auto;
+	pointer-events: none;
+	width: 94%;
+	margin: 20px auto 0;
 	img { display: block; width: 100%; height: auto; }
 }
 
@@ -85,18 +86,6 @@
 // Size the full compositions from their own column in either phone orientation.
 @media (width <= $size-sm), (height <= $size-sm) {
 	.blockill-l, .blockill-r { aspect-ratio: 4 / 3; }
-	.ill-l {
-		.g1   { width: 48%; right: 0; }
-		.g2-l { width: 40%; right: 24%; }
-		.g2-r { width: 37%; right: 46%; }
-		.g4-l { width: 34%; right: 66%; }
-	}
-	.ill-r {
-		.g4-r { width: 48%; left: 0; bottom: 2%; }
-		.g3-l { width: 46%; right: 16%; bottom: 3%; }
-		.g3-r { width: 39%; right: 0; bottom: 7%; }
-		.g0   { width: 34%; right: 39%; bottom: 10%; }
-	}
 }
 
 @media (width > $size-sm) and (height <= $size-sm) {
@@ -115,7 +104,8 @@
 
 	.blockill-stains {
 		width: min(100%, 70svh);
-		margin: 0 auto;
+		// Let the glasses overlap the marks without moving the marks over the link.
+		height: 0;
 	}
 
 	.blockill-l, .blockill-r {
@@ -146,49 +136,48 @@
 	}
 }
 
-@include tablet-screen {
-	.content-gvillustration {
-		height: 100svh;
-		grid-template-rows: auto minmax(0, 1fr);
-
-		.taskdesc {
-			padding: 10px 4vw;
-			@media (height <= 700px), (width <= $size-md) {
-				font-size: 16px;
-				p { line-height: 1.25; }
-			}
-		}
-	}
-
-	@media (orientation: portrait) {
-		.gvillustration__l { padding-bottom: 11svh; }
-		.gvillustration__r { padding-bottom: min(16svh, 50svh - 44vw); }
-
-		// Share the spare space above and below the artwork on tall tablets.
-		.blockill-l, .blockill-r { margin-bottom: clamp(1px, 40svh - 32vw, 14svh); }
-	}
-
-	.blockill-l, .blockill-r {
-		flex: 0 1 32vw;
-		margin-top: auto;
-	}
-
-	.ill-l, .ill-r {
-		aspect-ratio: 1.65;
-		img { display: block; }
-	}
-
+@media (width <= $size-sm), (height <= $size-sm), (pointer: coarse), (hover: none) {
 	.ill-l {
-		.g1   { width: 38%; right: 0; }
-		.g2-l { width: 33%; right: 25%; }
-		.g2-r { width: 30%; right: 49%; }
-		.g4-l { width: 27%; right: 73%; }
+		.g1   { width: 48%; right: 0; }
+		.g2-l { width: 40%; right: 24%; }
+		.g2-r { width: 37%; right: 46%; }
+		.g4-l { width: 34%; right: 66%; }
 	}
-
 	.ill-r {
-		.g4-r { width: 38%; left: 0; }
-		.g3-l { width: 36%; right: 20%; }
-		.g3-r { width: 31%; right: 0; }
-		.g0   { width: 28%; right: 48%; }
+		.g4-r { width: 48%; left: 0; bottom: 2%; }
+		.g3-l { width: 46%; right: 16%; bottom: 3%; }
+		.g3-r { width: 39%; right: 0; bottom: 7%; }
+		.g0   { width: 34%; right: 39%; bottom: 10%; }
+	}
+}
+
+@include tablet-screen {
+	// Both groups share the same row, regardless of caption length.
+	.content-gvillustration {
+		grid-template-rows: auto auto 1fr;
+		grid-template-areas:
+			"hdr-content hdr-content"
+			"left right"
+			"left right";
+		.taskdesc { padding-inline: 4vw; }
+	}
+	.gvillustration__l { grid-area: left; }
+	.gvillustration__r { grid-area: right; }
+	.gvillustration__l, .gvillustration__r {
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.blockill-stains, .blockill-l, .blockill-r { grid-area: 2 / 1; }
+	.blockill-stains { width: 94%; }
+	.blockill-l, .blockill-r {
+		display: grid;
+		place-items: center;
+		padding-block: calc(20px + 6.7vw) 4vw;
+	}
+	.ill-l, .ill-r {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
 	}
 }

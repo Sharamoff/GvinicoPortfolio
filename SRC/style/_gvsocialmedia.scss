@@ -1,6 +1,8 @@
 #gvsocialmedia {
 	position: relative;
 	background-color: $c-gray-lighter;
+
+	.i-scroll { background-image: url("../img/i-scroll-down.svg"); }
 }
 
 .content-gvsocialmedia {
@@ -15,21 +17,14 @@
     "gvsocialmedia__c gvsocialmedia__c";
 
 	@media (width <= $size-sm) {
-		min-height: auto;
+		grid-template-rows: auto auto auto 1fr;
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas:
     "hdr-content"
     "gvsocialmedia__tl"
     "gvsocialmedia__tr"
     "gvsocialmedia__c";
-
-
 	}
-
-	@media (height <= $size-sm), (hover: none), (pointer: coarse) {
-		min-height: auto;
-	}
-
 }
 
 .gvsocialmedia__tl {
@@ -72,6 +67,8 @@
 	@media (width <= $size-sm) {
 		--frame: min(154vw, 600px);
 	}
+
+	@include tablet-screen { --frame: min(764px, 82vw); }
 
 	@media (width > $size-sm) and (height <= $size-sm) {
 		--frame: 460px;
@@ -118,7 +115,7 @@
 	}
 }
 
-@include wide-scene {
+@include desktop-scene {
 	.content-gvsocialmedia {
 		grid-template-rows: auto auto minmax(0, 1fr);
 	}
@@ -137,4 +134,8 @@
 		height: 100%;
 		background: url("../img/sm-bk.webp") center top / var(--frame) auto no-repeat;
 	}
+}
+
+@include mobile-screen {
+	.gvsocialmedia__c { align-self: center; }
 }

@@ -10,11 +10,11 @@
 
 ## Protected heading animations
 
-The owner created the five original heading animations by hand. Preserve `hdr-logo.lottie`, `hdr-illustration.lottie`, `hdr-map.lottie`, `hdr-schemes.lottie`, and `hdr-socialmedia.lottie` in `SRC/animation/` and their copies in `BUILD/animation/` byte for byte. Never edit, re-export, optimize, recompress, or replace them. Preserve their original design source files as well.
+The owner created the five original heading animations by hand. Preserve `hdr-logo.lottie`, `hdr-illustration.lottie`, `hdr-map.lottie`, `hdr-schemes.lottie`, and `hdr-socialmedia.lottie` in `SRC/animation/` byte for byte. Never edit, re-export, optimize, recompress, or replace them. Preserve their original design source files as well. Of these five packages, publish only the logo. The other four headings use generated JSON display copies.
 
 Keep responsive layout and scroll effects in the surrounding HTML, SCSS, and JavaScript. Preserve the artwork’s aspect ratio and original timing. When changing asset handling, compare source hashes before and after the change and check the built copies against the originals.
 
-The separate Case study heading uses [hdr-intro.json](../animations/hdr-intro.json). Package it as `animations/intro.json` with the animation ID `intro` in `manifest.json` inside `SRC/animation/hdr-intro.lottie`. Run `gulp animation:build` to copy it to `BUILD/`.
+The separate Project overview heading uses [hdr-intro.json](../animations/hdr-intro.json). Package it as `animations/intro.json` with the animation ID `intro` in `manifest.json` inside `SRC/animation/hdr-intro.lottie`. Run `gulp animation:build` to copy it to `BUILD/`.
 
 ## Editing the page
 
@@ -27,6 +27,8 @@ The separate Case study heading uses [hdr-intro.json](../animations/hdr-intro.js
 
 - Keep posts in source order without duplicate edge slides. Test taps, horizontal swipes, and vertical scrolling through the carousel.
 - Keep scroll scenes inside the GSAP media context. Release custom observers, event handlers, Lenis instances, and ticker callbacks when leaving a mode. Check [motion behavior](motion-review.md) before changing scene timing.
+
+- On phones and tablets, give every section a minimum height of `100svh` and let it grow with its content. Avoid forcing artwork or text into one viewport. In gvschemes, keep the heading above the captions and fit three to eight columns of square diagrams without horizontal scrolling. Cap their size at 140 px.
 
 ## Verification
 

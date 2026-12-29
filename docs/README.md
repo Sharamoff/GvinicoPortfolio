@@ -32,7 +32,7 @@ The [Gulp configuration](../gulpfile.js) runs seven tasks in parallel during `bu
 | `js:build` | `SRC/js/*.js` | Rigger, Uglify → `BUILD/js/` |
 | `image:build` | `SRC/img/**/*.*` | Copy to `BUILD/img/` |
 | `vendor:build` | `SRC/vendor/**/*` | Copy browser libraries, WASM, fonts and licences to `BUILD/vendor/` |
-| `animation:build` | `SRC/animation/**/*.*` | Copy to `BUILD/animation/` |
+| `animation:build` | Three heading packages and `map.json` in `SRC/animation/`, four heading sources in `animations/` | Copy intro, logo, pages and the map. Generate the transparent map heading and fitted illustration, schemes and social media headings. |
 
 The HTML, JavaScript, and style watchers include subdirectories. Their build tasks read only top-level entries in the corresponding source directories. To include a nested file, import it, use a Rigger include, or update the input pattern.
 
@@ -49,4 +49,8 @@ The clean task returns the promise from the named `rimraf` export in rimraf 6. I
 
 Run `npx gulp static:build` to update only the root assets. With `npx gulp` running, adding or changing a matching file in the root of `SRC/` triggers this task automatically.
 
-Deploy the entire build with WebAssembly served as `application/wasm`. Check the social preview at `img/gvinico-share.jpg`. Both PDF links use the original `Gvinico Website Screenshots.pdf`. Preserve its image quality and filename.
+## Hosting
+
+Upload the contents of `BUILD/` to [the case study directory](https://www.sharamoff.com/_gvinico/). The entry point is `/_gvinico/index.html`. Preserve filename case and serve `vendor/dotlottie-player.wasm` as `application/wasm`. Allow direct downloads of `.lottie` files. Both PDF links use the original `Gvinico Website Screenshots.pdf`.
+
+The published `animation/` directory contains eight files. When updating in place, remove stale `hdr-illustration.lottie`, `hdr-map.lottie`, `hdr-schemes.lottie` and `hdr-socialmedia.lottie` from that directory. Keep the corresponding JSON files. Purge any hosting cache for this path and verify all seven headings, the regional map, the PDF and the [social preview](https://www.sharamoff.com/_gvinico/gvinico-share.png).

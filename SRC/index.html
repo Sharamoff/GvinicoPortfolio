@@ -3,9 +3,9 @@
 <head>
 
 	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="description" content="How Ihar Sharamau designed a Georgian wine marketplace for international distributors, from the wine catalogue and volume pricing to an interactive regional map.">
+	<link rel="canonical" href="https://www.sharamoff.com/_gvinico/">
 
 	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -17,7 +17,9 @@
 	<meta property="og:type" content="website">
 	<meta property="og:description" content="Product design, Shopify development and illustration for a Georgian wine marketplace.">
 	<meta property="og:url" content="https://www.sharamoff.com/_gvinico/">
-	<meta property="og:image" content="https://www.sharamoff.com/_gvinico/img/gvinico-share.jpg">
+	<meta property="og:image" content="https://www.sharamoff.com/_gvinico/gvinico-share.png">
+	<meta property="og:image:width" content="600">
+	<meta property="og:image:height" content="260">
 	<meta property="og:image:alt" content="Gvinico case study by Ihar Sharamau">
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preload" href="vendor/league.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,6 +32,7 @@
 <body>
 
 <a class="skip" href="#gvmain">Skip to content</a>
+
 <nav class="case-index" aria-label="Case study sections" hidden>
 	<button class="index-toggle" aria-controls="sections" aria-expanded="false" aria-label="Section menu" type="button"></button>
 	<div id="sections">
@@ -41,24 +44,36 @@
 		<a href="#gvsocialmedia"><span>Social media</span></a>
 		<a href="#gvcomingsoon"><span>Project archive</span></a>
 		<a href="#gvcom"><span>Buying experience</span></a>
-		<a href="#gvpages"><span>Website gallery</span></a>
+		<a href="#gvpages"><span>Website showcase</span></a>
 		<a href="#gvsharamoff"><span>Results</span></a>
 	</div>
 </nav>
+
+
+
 <main class="container" id="gvmain" tabindex="-1">
+
 	<section class="content" id="gvintro" aria-labelledby="case-title">
 		<div class="content-gvintro">
 			<div class="hdr-content">
-				<canvas class="hdr-animation" id="hdr-intro-lottie" role="img" aria-label="Case study"></canvas>
+				<canvas class="hdr-animation" id="hdr-intro-lottie" role="img" aria-label="Project overview"></canvas>
 			</div>
-			<h1 class="gvintro__title" id="case-title">
-				<span>Gvinico</span>
-				<span>A B2B marketplace for Georgian wine</span>
-			</h1>
+			<div class="gvintro__overview">
+				<h1 class="gvintro__title" id="case-title">
+					<span>Gvinico</span>
+					<span>A B2B marketplace for Georgian wine</span>
+				</h1>
+				<dl class="gvintro__facts">
+					<div><dt>Role</dt><dd>Lead Designer &amp; Front-end Developer</dd></div>
+					<div><dt>Platform</dt><dd>Shopify · Liquid · JavaScript · SVG</dd></div>
+					<div><dt>Timeline</dt><dd>2025</dd></div>
+				</dl>
+			</div>
 			<div class="gvintro__summary">
 				<div>
-					<p>Gvinico connected Georgian wineries with international distributors through a wholesale catalogue, winery profiles and wine guides.</p>
-					<p>As <strong>lead designer and front-end developer</strong>, I led UX/UI design, information architecture and visual identity. I customised the Shopify theme with Liquid, created the illustrations and built an interactive SVG map of Georgia’s wine regions.</p>
+					<p>Gvinico connected Georgian wineries with international distributors.</p>
+					<p>I designed the buying experience and visual identity, customised the Shopify theme and built an interactive map of Georgia’s wine regions.</p>
+					<p class="gvintro__desktop-spacer" aria-hidden="true">&nbsp;</p>
 				</div>
 				<nav aria-label="Case study links">
 					<a class="gvmap__link" href="#volume-pricing">Explore the buying experience</a>
@@ -117,7 +132,7 @@
 		<div class="content-gvillustration">
 
 			<div class="hdr-content">
-				<canvas class="hdr-animation" id="hdr-illustration-lottie" role="img" aria-label="Wine illustration"></canvas>
+				<canvas class="hdr-animation" id="hdr-illustration-lottie" data-src="animation/hdr-illustration-fit.json" role="img" aria-label="Wine illustration"></canvas>
 			</div>
 
 			<div class="gvillustration__l">
@@ -138,7 +153,9 @@
 			<div class="gvillustration__r">
 				<div class="taskdesc td--solution" data-reveal="right">
 					<h2 class="h2--red">My approach</h2>
-					<p>I arranged the glasses to create a spectrum from pale whites to deep reds. At the centre of the composition are amber wines made in qvevri, traditional Georgian clay vessels.</p>
+					<p>I arranged the glasses to create a spectrum from pale whites to deep reds. At the centre of the composition are amber wines made in qvevri, traditional Georgian clay vessels.<br>
+						<a class="gvmap__link" href="img/01-1-Main-page.webp" data-fancybox-trigger="screenshots-01">View the homepage design</a>
+					</p>
 				</div>
 				<div class="blockill-stains">
 					<img width="980" height="140" src="img/g-stains.webp" alt="">
@@ -164,7 +181,7 @@
 		<div class="content-gvmap">
 
 			<div class="hdr-content">
-				<canvas class="hdr-animation" id="hdr-map-lottie" role="img" aria-label="Wine region map"></canvas>
+				<canvas class="hdr-animation" id="hdr-map-lottie" data-src="animation/hdr-map-transparent.json" role="img" aria-label="Wine region map"></canvas>
 			</div>
 
 			<div class="gvmap__c">
@@ -175,7 +192,7 @@
 				</div>
 				<div class="taskdesc td--solution" data-reveal="right">
 					<h2 class="h2--red">My approach</h2>
-					<p>I designed and developed an interactive SVG map. Buyers could explore Georgia, select a region and see its wine-growing areas. I linked each view to the site’s database so buyers could learn where the wines came from.<br>
+					<p>I designed and programmed an interactive SVG map that connected geographical exploration with the wine catalogue. Buyers could navigate from Georgia’s regions to individual wine-growing areas and discover wines by origin.<br>
 						<a href="https://www.sharamoff.com/_gvinico-winemap/index.html" class="gvmap__link" id="launch-map" target="_blank" rel="noopener noreferrer">Explore the interactive map</a>
 					</p>
 				</div>
@@ -194,7 +211,7 @@
 		<div class="content-gvschemes">
 
 			<div class="hdr-content">
-				<canvas class="hdr-animation" id="hdr-schemes-lottie" role="img" aria-label="Winemaking diagrams"></canvas>
+				<canvas class="hdr-animation" id="hdr-schemes-lottie" data-src="animation/hdr-schemes-fit.json" role="img" aria-label="Winemaking diagrams"></canvas>
 			</div>
 
 			<div class="gvschemes__c">
@@ -204,43 +221,47 @@
 				</div>
 				<div class="taskdesc td--solution" data-reveal="right">
 					<h2 class="h2--red">My approach</h2>
-					<p>I created <strong>more than 100 vector illustrations</strong> and combined them into sequences showing each stage of production, from grape selection to fermentation and ageing. Buyers could follow the process directly on the product page.</p>
+					<p>I created <strong>more than 100 vector illustrations</strong> and combined them into sequences showing each stage of production, from grape selection to fermentation and ageing. Buyers could follow the process directly on the product page.<br>
+						<a class="gvmap__link" href="img/06-1-Wine-page.webp" data-fancybox-trigger="screenshots-06">View the product page</a>
+					</p>
 				</div>
 			</div>
 
-			<div class="gvschemes__s" data-reveal="up">
-				<div><img width="140" height="140" loading="lazy" src="img/s01.png" alt="Winemaking illustration 01"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s02.png" alt="Winemaking illustration 02"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s03.png" alt="Winemaking illustration 03"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s04.png" alt="Winemaking illustration 04"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s05.png" alt="Winemaking illustration 05"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s06.png" alt="Winemaking illustration 06"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s07.png" alt="Winemaking illustration 07"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s08.png" alt="Winemaking illustration 08"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s09.png" alt="Winemaking illustration 09"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s10.png" alt="Winemaking illustration 10"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s11.png" alt="Winemaking illustration 11"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s12.png" alt="Winemaking illustration 12"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s13.png" alt="Winemaking illustration 13"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s14.png" alt="Winemaking illustration 14"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s15.png" alt="Winemaking illustration 15"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s16.png" alt="Winemaking illustration 16"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s17.png" alt="Winemaking illustration 17"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s18.png" alt="Winemaking illustration 18"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s19.png" alt="Winemaking illustration 19"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s20.png" alt="Winemaking illustration 20"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s21.png" alt="Winemaking illustration 21"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s22.png" alt="Winemaking illustration 22"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s23.png" alt="Winemaking illustration 23"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s24.png" alt="Winemaking illustration 24"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s25.png" alt="Winemaking illustration 25"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s26.png" alt="Winemaking illustration 26"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s27.png" alt="Winemaking illustration 27"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s28.png" alt="Winemaking illustration 28"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s29.png" alt="Winemaking illustration 29"></div>
-				<div><img width="140" height="140" loading="lazy" src="img/s30.png" alt="Winemaking illustration 30"></div>
-				<div class="xl--hidden"><img width="140" height="140" loading="lazy" src="img/s31.png" alt="Winemaking illustration 31"></div>
-				<div class="xl--hidden"><img width="140" height="140" loading="lazy" src="img/s32.png" alt="Winemaking illustration 32"></div>
+			<div class="schemes-frame">
+				<div class="gvschemes__s" role="region" aria-label="Winemaking illustrations" data-reveal="up">
+					<div><img width="140" height="140" loading="lazy" src="img/s01.png" alt="Winemaking illustration 01"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s02.png" alt="Winemaking illustration 02"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s03.png" alt="Winemaking illustration 03"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s04.png" alt="Winemaking illustration 04"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s05.png" alt="Winemaking illustration 05"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s06.png" alt="Winemaking illustration 06"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s07.png" alt="Winemaking illustration 07"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s08.png" alt="Winemaking illustration 08"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s09.png" alt="Winemaking illustration 09"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s10.png" alt="Winemaking illustration 10"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s11.png" alt="Winemaking illustration 11"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s12.png" alt="Winemaking illustration 12"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s13.png" alt="Winemaking illustration 13"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s14.png" alt="Winemaking illustration 14"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s15.png" alt="Winemaking illustration 15"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s16.png" alt="Winemaking illustration 16"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s17.png" alt="Winemaking illustration 17"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s18.png" alt="Winemaking illustration 18"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s19.png" alt="Winemaking illustration 19"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s20.png" alt="Winemaking illustration 20"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s21.png" alt="Winemaking illustration 21"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s22.png" alt="Winemaking illustration 22"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s23.png" alt="Winemaking illustration 23"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s24.png" alt="Winemaking illustration 24"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s25.png" alt="Winemaking illustration 25"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s26.png" alt="Winemaking illustration 26"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s27.png" alt="Winemaking illustration 27"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s28.png" alt="Winemaking illustration 28"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s29.png" alt="Winemaking illustration 29"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s30.png" alt="Winemaking illustration 30"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s31.png" alt="Winemaking illustration 31"></div>
+					<div><img width="140" height="140" loading="lazy" src="img/s32.png" alt="Winemaking illustration 32"></div>
+				</div>
 			</div>
 
 		</div>
@@ -254,7 +275,7 @@
 		<div class="content-gvsocialmedia">
 
 			<div class="hdr-content">
-				<canvas class="hdr-animation" id="hdr-socialmedia-lottie" role="img" aria-label="Social media"></canvas>
+				<canvas class="hdr-animation" id="hdr-socialmedia-lottie" data-src="animation/hdr-socialmedia-fit.json" role="img" aria-label="Social media"></canvas>
 			</div>
 
 			<div class="gvsocialmedia__tl">
@@ -300,14 +321,14 @@
 
 		</div>
 
-		<div class="i-scroll"></div>
+		<a class="i-scroll" href="#gvcomingsoon" aria-label="Skip social media posts and continue to the project archive"></a>
 
 	</section>
 
 	<section class="content" id="gvcomingsoon" aria-labelledby="archive-title">
 
 		<div class="commingsoon">
-			<a class="commingsoon__gvlink" data-reveal="left" href="https://www.sharamoff.com/" target="_blank" rel="noopener noreferrer" aria-label="Ihar Sharamau’s portfolio">
+			<a class="commingsoon__gvlink" data-reveal="left" href="#to-gvpage" aria-label="Go to website showcase">
 				<img class="commingsoon__img"  src="img/biglogo--gray.svg" alt="">
 			</a>
 			<p class="commingsoon__cs" id="archive-title" data-reveal="right">The original website is no longer online</p>
@@ -349,7 +370,11 @@
 
 	</section>
 
-	<section class="content" id="gvpages" aria-label="Gvinico website gallery">
+	<section class="content" id="gvpages" aria-labelledby="hdr-pages-lottie">
+
+		<div class="hdr-content" id="to-gvpage">
+			<canvas class="hdr-animation" id="hdr-pages-lottie" role="img" aria-label="Website showcase"></canvas>
+		</div>
 
 		<div class="block-gvpage" data-reveal="left">
 			<div class="gvpage__numb">01</div>
@@ -479,7 +504,7 @@
 		</div>
 
 		<div class="gvpage__links">
-			<a data-fancybox="screenshots-00" data-caption="Homepage 01" data-thumb="img/01-1.png" loading="lazy" decoding="async" width="250" height="300" href="img/01-1-Main-page.webp" class="js-gvpage-all" title="View all 27 screenshots">
+			<a data-fancybox="screenshots-00" data-caption="Homepage 01" data-thumb="img/01-1.png" href="img/01-1-Main-page.webp" class="js-gvpage-all">
 				<img src="img/i-imgs.svg" alt="">View all 27 screenshots
 			</a>
 			<div style="display: none">
@@ -531,7 +556,11 @@
 			<a class="gvsharamoff__link" href="https://www.sharamoff.com/">More work by Ihar Sharamau</a>
 		</div>
 	</section>
+
 </main>
+
+
+
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
