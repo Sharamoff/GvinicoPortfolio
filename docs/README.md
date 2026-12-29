@@ -6,6 +6,8 @@ Gvinico is a single-page case study in [Ihar Sharamau’s portfolio](https://www
 - [Architecture](architecture.md) maps sections to styles, scripts, and assets.
 - [Project rules](rules.md) cover editing, protected artwork, and verification.
 - [Mobile layout and motion](motion-review.md) describes the implemented interaction modes, timing, and browser checks.
+- [Production audit](performance.md) records Lighthouse results, browser checks and proposed optimisations.
+- [Hosting checklist](hosting.md) lists server settings, verification steps and a request for hosting support.
 
 ## Local development
 
@@ -50,6 +52,8 @@ The clean task returns the promise from the named `rimraf` export in rimraf 6. I
 Run `npx gulp static:build` to update only the root assets. With `npx gulp` running, adding or changing a matching file in the root of `SRC/` triggers this task automatically.
 
 ## Hosting
+
+For server settings and post-deployment checks, see the [hosting checklist](hosting.md).
 
 Upload the contents of `BUILD/` to [the case study directory](https://www.sharamoff.com/_gvinico/). The entry point is `/_gvinico/index.html`. Preserve filename case and serve `vendor/dotlottie-player.wasm` as `application/wasm`. Allow direct downloads of `.lottie` files. Both PDF links use the original `Gvinico Website Screenshots.pdf`.
 
